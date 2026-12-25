@@ -338,6 +338,7 @@
   .badge-state-learning { background: var(--info-soft); color: var(--info); border-color: var(--info-border); }
   .badge-state-mastered { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
   .badge-timer { background: #fef3c7; color: #92400e; font-variant-numeric: tabular-nums; }
+  .badge-quick { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; font-variant-numeric: tabular-nums; }
 
   .card-tools {
     display: flex;
@@ -634,6 +635,12 @@
   }
   .empty-state h3 { margin: 0 0 8px; font-size: 16.5px; }
   .empty-state p { margin: 0 0 16px; color: var(--text-muted); font-size: 13.5px; }
+  .empty-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
 
   /* Overview & Wrong Book Views */
   #viewOverview, #viewWrong {
@@ -851,6 +858,7 @@
           <span class="control-label">模式</span>
           <div class="chip-group" id="modeChips">
             <button class="chip active" data-mode="smart">智能强化</button>
+            <button class="chip" data-mode="quick">乱序快过</button>
             <button class="chip" data-mode="shuffle">纯乱序</button>
             <button class="chip" data-mode="order">顺序</button>
             <button class="chip" data-mode="wrong">错题攻坚</button>
@@ -892,6 +900,7 @@
         <div class="card-meta">
           <div class="badges" id="cardBadges"></div>
           <div class="card-tools">
+            <button class="mini-btn hidden" id="btnQuickRestart" title="重新打乱开始新一轮">重开</button>
             <button class="mini-btn" id="btnMaskToggle" title="主动回忆蒙版 (H)">蒙版</button>
             <button class="mini-btn" id="btnStar" title="标星重点 (S)">标星</button>
           </div>
@@ -931,7 +940,10 @@
       <section class="empty-state hidden" id="emptyState">
         <h3 id="emptyTitle">当前筛选暂无题目</h3>
         <p id="emptyDesc">你可以切换回全部题库或智能强化模式继续复习。</p>
-        <button class="btn btn-primary" id="btnEmptyReset">返回智能强化模式</button>
+        <div class="empty-actions">
+          <button class="btn btn-primary" id="btnEmptyReset">返回智能强化模式</button>
+          <button class="btn hidden" id="btnEmptySecondary">返回智能强化</button>
+        </div>
       </section>
 
       <div class="kbd-hints">
@@ -1096,7 +1108,7 @@ const IMAGES = {"q22": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
 const STORAGE_KEY = 'pharmacognosy_quiz_v1';
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const TYPE_LABELS = { single: '单选', multi: '多选', tf: '判断', all: '全部' };
-const MODE_LABELS = { smart: '智能强化', shuffle: '纯乱序', order: '顺序', wrong: '错题攻坚', starred: '标星重点', timed: '限时速刷' };
+const MODE_LABELS = { smart: '智能强化', quick: '乱序快过', shuffle: '纯乱序', order: '顺序', wrong: '错题攻坚', starred: '标星重点', timed: '限时速刷' };
 
 function loadState() {
   try {
@@ -1113,7 +1125,8 @@ function saveState() {
       progress: state.progress,
       settings: state.settings,
       bestStreak: state.bestStreak,
-      sessionStats: state.sessionStats
+      sessionStats: state.sessionStats,
+      quickPass: state.quickPass
     }));
   } catch (e) {}
 }
@@ -1145,6 +1158,7 @@ const state = {
   histIdx: -1,
   sequentialQueue: [],
   seqPos: 0,
+  quickPass: (saved && saved.quickPass) || null,
   current: null,
   maskActive: false,
   autoNextTimer: null,
@@ -1229,9 +1243,42 @@ function getActivePool() {
   return base;
 }
 
+function getFilterKey() {
+  return `${state.typeFilter}|${state.sectionFilter}`;
+}
+
+function initQuickPass(forceReset = false) {
+  const pool = getBasePool();
+  const key = getFilterKey();
+  const poolIds = pool.map(q => q.id);
+  const poolIdSet = new Set(poolIds);
+  const qp = state.quickPass;
+  const isValid = qp
+    && qp.key === key
+    && Array.isArray(qp.queue)
+    && Array.isArray(qp.seenIds)
+    && qp.queue.length === poolIds.length
+    && qp.queue.every(id => poolIdSet.has(id));
+
+  if (!forceReset && isValid) return qp;
+
+  state.quickPass = {
+    key,
+    queue: shuffleArr(poolIds),
+    seenIds: [],
+    answered: 0,
+    correct: 0,
+    wrongIds: []
+  };
+  saveState();
+  return state.quickPass;
+}
+
 function rebuildQueue() {
   const pool = getActivePool();
-  if (state.mode === 'order') {
+  if (state.mode === 'quick') {
+    initQuickPass(false);
+  } else if (state.mode === 'order') {
     state.sequentialQueue = pool.map(q => q.id);
   } else {
     state.sequentialQueue = shuffleArr(pool.map(q => q.id));
@@ -1251,6 +1298,18 @@ function pickNextQuestion(forceId = null) {
   }
 
   const lastId = state.current ? state.current.q.id : null;
+
+  if (state.mode === 'quick') {
+    const qp = initQuickPass(false);
+    const seenSet = new Set(qp.seenIds);
+    const nextId = qp.queue.find(id => !seenSet.has(id));
+    if (nextId === undefined) return null;
+    qp.seenIds.push(nextId);
+    saveState();
+    const q = pool.find(x => x.id === nextId);
+    if (!q) return null;
+    return { q, reason: getProg(q.id).seen > 0 ? 'review' : 'new' };
+  }
 
   if (state.mode === 'smart' || state.mode === 'timed') {
     state.pendingReviews.sort((a, b) => a.dueStep - b.dueStep);
@@ -1341,6 +1400,7 @@ function loadQuestion(forceId = null, fromHistory = false) {
   if (!fromHistory) {
     const picked = pickNextQuestion(forceId);
     if (!picked) {
+      state.current = null;
       renderEmptyState();
       return;
     }
@@ -1376,15 +1436,41 @@ function renderEmptyState() {
   empty.classList.remove('hidden');
   const title = document.getElementById('emptyTitle');
   const desc = document.getElementById('emptyDesc');
-  if (state.mode === 'wrong') {
+  const primaryBtn = document.getElementById('btnEmptyReset');
+  const secondaryBtn = document.getElementById('btnEmptySecondary');
+  const pool = getBasePool();
+
+  if (state.mode === 'quick' && pool.length > 0 && state.quickPass) {
+    const qp = state.quickPass;
+    const total = qp.queue.length;
+    const answered = qp.answered || 0;
+    const correct = qp.correct || 0;
+    const wrongCount = Array.isArray(qp.wrongIds) ? qp.wrongIds.length : 0;
+    const acc = answered > 0 ? Math.round((correct / answered) * 100) + '%' : '—';
+    title.textContent = '本轮乱序快过已完成';
+    desc.textContent = answered > 0
+      ? `共 ${total} 题已全部过完（无重复）· 作答 ${answered} 题 · 正确率 ${acc}` + (wrongCount > 0 ? ` · 错 ${wrongCount} 题` : '')
+      : `共 ${total} 题已全部浏览完毕，没有重复题目。`;
+    primaryBtn.textContent = '重新乱序再来一轮';
+    secondaryBtn.classList.remove('hidden');
+    secondaryBtn.textContent = wrongCount > 0 ? '去攻克错题' : '返回智能强化';
+    document.getElementById('btnPrev').disabled = true;
+    document.getElementById('btnSubmitMulti').classList.add('hidden');
+  } else if (state.mode === 'wrong') {
     title.textContent = '当前筛选下没有待巩固错题';
     desc.textContent = '错题已全部攻克或尚未产生，切回「智能强化」继续刷题。';
+    primaryBtn.textContent = '返回智能强化模式';
+    secondaryBtn.classList.add('hidden');
   } else if (state.mode === 'starred') {
     title.textContent = '还没有标星重点题';
     desc.textContent = '刷题时点击右上角「标星」或按 S 键即可收藏。';
+    primaryBtn.textContent = '返回智能强化模式';
+    secondaryBtn.classList.add('hidden');
   } else {
     title.textContent = '当前分类暂无题目';
     desc.textContent = '试试切换「全部来源」或「全部题型」。';
+    primaryBtn.textContent = '返回智能强化模式';
+    secondaryBtn.classList.add('hidden');
   }
   updateStats();
 }
@@ -1413,6 +1499,11 @@ function updateBadges() {
     <span class="badge badge-sec">${q.section}</span>
     <span class="badge ${st.cls}">${st.text}</span>
   `;
+  if (state.mode === 'quick' && state.quickPass && state.quickPass.key === getFilterKey()) {
+    const pos = state.quickPass.seenIds.indexOf(q.id);
+    const curIdx = pos !== -1 ? pos + 1 : state.quickPass.seenIds.length;
+    html += `<span class="badge badge-quick">${curIdx} / ${state.quickPass.queue.length}</span>`;
+  }
   if (state.mode === 'timed' && !cur.submitted) {
     html += `<span class="badge badge-timer">${state.timeLeft}s</span>`;
   }
@@ -1426,6 +1517,9 @@ function renderCard() {
   const p = getProg(q.id);
 
   updateBadges();
+
+  const btnQuickRestart = document.getElementById('btnQuickRestart');
+  if (btnQuickRestart) btnQuickRestart.classList.toggle('hidden', state.mode !== 'quick');
 
   const btnStar = document.getElementById('btnStar');
   btnStar.classList.toggle('starred', !!p.starred);
@@ -1519,7 +1613,9 @@ function renderCard() {
       fbTitle.textContent = state.streak >= 3 ? `正确 · 连对 ${state.streak} 题` : '回答正确';
       fbMeta.textContent = p.mastery === 'mastered' ? '已掌握' : `连对 ${p.streak} 次`;
       fbAns.classList.add('hidden');
-      fbTip.textContent = p.mastery === 'mastered' ? '已降低后续出现频率。' : '后续将按间隔抽查巩固。';
+      fbTip.textContent = state.mode === 'quick'
+        ? '本轮不再重复出现。'
+        : (p.mastery === 'mastered' ? '已降低后续出现频率。' : '后续将按间隔抽查巩固。');
     } else {
       const rightText = q.ans.map(origIdx => {
         if (q.type === 'tf') return q.opts[origIdx];
@@ -1530,9 +1626,11 @@ function renderCard() {
       fbMeta.textContent = `错 ${p.wrong} 次`;
       fbAns.textContent = `正确答案：${rightText}`;
       fbAns.classList.remove('hidden');
-      fbTip.textContent = (state.mode === 'smart' || state.mode === 'timed')
-        ? '已排入接下来几题后强化重现。'
-        : '可在错题本集中重练。';
+      fbTip.textContent = state.mode === 'quick'
+        ? '已记入错题本，本轮不再重复出现。'
+        : ((state.mode === 'smart' || state.mode === 'timed')
+          ? '已排入接下来几题后强化重现。'
+          : '可在错题本集中重练。');
     }
     if (q.note) {
       fbNote.textContent = q.note;
@@ -1637,7 +1735,17 @@ function gradeCurrent(isTimeout = false) {
     p.mastery = 'wrong';
   }
 
-  scheduleReview(q.id, isRight, p);
+  if (state.mode === 'quick' && state.quickPass && state.quickPass.key === getFilterKey()) {
+    state.quickPass.answered = (state.quickPass.answered || 0) + 1;
+    if (isRight) {
+      state.quickPass.correct = (state.quickPass.correct || 0) + 1;
+    } else {
+      if (!Array.isArray(state.quickPass.wrongIds)) state.quickPass.wrongIds = [];
+      if (!state.quickPass.wrongIds.includes(q.id)) state.quickPass.wrongIds.push(q.id);
+    }
+  } else {
+    scheduleReview(q.id, isRight, p);
+  }
   saveState();
   playTone(isRight);
   renderCard();
@@ -1709,9 +1817,18 @@ function updateStats() {
 
   const secTxt = state.sectionFilter === 'all' ? '' : ` · ${state.sectionFilter}`;
   document.getElementById('summaryTypeMode').textContent = `${TYPE_LABELS[state.typeFilter]} · ${MODE_LABELS[state.mode]}${secTxt}`;
-  document.getElementById('summaryStats').textContent = state.sessionStats.answered > 0
-    ? `· 已答 ${state.sessionStats.answered} · 正确率 ${acc}`
-    : `· 共 ${poolLen} 题`;
+  if (state.mode === 'quick' && state.quickPass && state.quickPass.key === getFilterKey()) {
+    const total = state.quickPass.queue.length;
+    const seen = state.quickPass.seenIds.length;
+    const rem = Math.max(0, total - seen);
+    document.getElementById('summaryStats').textContent = rem > 0
+      ? `· 进度 ${seen}/${total} · 剩 ${rem} 题`
+      : `· 已完成 ${total}/${total}`;
+  } else {
+    document.getElementById('summaryStats').textContent = state.sessionStats.answered > 0
+      ? `· 已答 ${state.sessionStats.answered} · 正确率 ${acc}`
+      : `· 共 ${poolLen} 题`;
+  }
 
   const pct = n => poolLen ? (n / poolLen * 100).toFixed(1) + '%' : '0%';
   document.getElementById('barMastered').style.width = pct(mastered);
@@ -1933,6 +2050,10 @@ drawerBtn.addEventListener('keydown', (e) => {
 document.querySelectorAll('#typeChips .chip').forEach(chip => {
   chip.addEventListener('click', () => {
     state.typeFilter = chip.dataset.type;
+    if (state.mode === 'quick') {
+      state.history = [];
+      state.histIdx = -1;
+    }
     syncFilterUI();
     rebuildQueue();
     loadQuestion();
@@ -1941,8 +2062,14 @@ document.querySelectorAll('#typeChips .chip').forEach(chip => {
 
 document.querySelectorAll('#modeChips .chip').forEach(chip => {
   chip.addEventListener('click', () => {
-    state.mode = chip.dataset.mode;
+    const nextMode = chip.dataset.mode;
+    const changed = nextMode !== state.mode;
+    state.mode = nextMode;
     syncFilterUI();
+    if (changed && nextMode === 'quick') {
+      state.history = [];
+      state.histIdx = -1;
+    }
     rebuildQueue();
     loadQuestion();
   });
@@ -1950,6 +2077,10 @@ document.querySelectorAll('#modeChips .chip').forEach(chip => {
 
 document.getElementById('sectionFilter').addEventListener('change', (e) => {
   state.sectionFilter = e.target.value;
+  if (state.mode === 'quick') {
+    state.history = [];
+    state.histIdx = -1;
+  }
   rebuildQueue();
   loadQuestion();
 });
@@ -1989,10 +2120,40 @@ document.getElementById('btnNoteSave').addEventListener('click', () => {
   showToast(val ? '助记已保存' : '已清空');
 });
 
+document.getElementById('btnQuickRestart').addEventListener('click', () => {
+  initQuickPass(true);
+  state.history = [];
+  state.histIdx = -1;
+  loadQuestion();
+  showToast('已重新打乱，开启新一轮');
+});
+
 document.getElementById('btnEmptyReset').addEventListener('click', () => {
+  if (state.mode === 'quick' && getBasePool().length > 0) {
+    initQuickPass(true);
+    state.history = [];
+    state.histIdx = -1;
+    loadQuestion();
+    showToast('已重新乱序开始新一轮');
+    return;
+  }
   state.mode = 'smart';
   state.typeFilter = 'single';
   state.sectionFilter = 'all';
+  syncFilterUI();
+  rebuildQueue();
+  loadQuestion();
+});
+
+document.getElementById('btnEmptySecondary').addEventListener('click', () => {
+  const hasWrong = state.quickPass && Array.isArray(state.quickPass.wrongIds) && state.quickPass.wrongIds.length > 0;
+  if (hasWrong) {
+    state.typeFilter = 'all';
+    state.sectionFilter = 'all';
+    state.mode = 'wrong';
+  } else {
+    state.mode = 'smart';
+  }
   syncFilterUI();
   rebuildQueue();
   loadQuestion();
@@ -2066,6 +2227,7 @@ document.getElementById('btnConfirmReset').addEventListener('click', () => {
   state.streak = 0;
   state.bestStreak = 0;
   state.pendingReviews = [];
+  state.quickPass = null;
   state.history = [];
   state.histIdx = -1;
   saveState();
