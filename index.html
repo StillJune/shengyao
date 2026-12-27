@@ -906,6 +906,24 @@
     border-radius: 4px;
     font-weight: 600;
   }
+  .hl-key {
+    background: #fef08a;
+    color: #422006;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-weight: 700;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .hl-ex {
+    background: #e0f2fe;
+    color: #0c4a6e;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-weight: 600;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
 
   .essay-intro {
     font-size: 13px;
@@ -1026,6 +1044,10 @@
     user-select: text;
   }
   .memo-table td.mask-cell.revealed::after { content: none; }
+  .memo-table td.mask-cell:not(.revealed) mark {
+    background: transparent;
+    color: transparent;
+  }
 
   /* 3-level Memo Rating Dock */
   .memo-rate-group {
@@ -1215,6 +1237,262 @@
   }
   .back-home-btn:hover { background: #e8e5dc; }
 
+  /* Study vs Test mode pill */
+  .memo-mode-seg {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+  .memo-mode-seg button {
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .memo-mode-seg button.active {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* Duolingo Word Bank & 3-part Term Rubric */
+  .wb-hint-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 12px 0 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .wb-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 56px;
+    min-height: 28px;
+    padding: 1px 10px;
+    margin: 2px 3px;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5cf;
+    border-bottom-width: 2.5px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    vertical-align: middle;
+    transition: all 0.12s ease;
+  }
+  .wb-slot.unordered {
+    border-style: dashed;
+  }
+  .wb-slot.active {
+    border-color: var(--primary);
+    border-style: solid;
+    background: var(--primary-soft);
+    box-shadow: 0 0 0 3px rgba(29, 90, 68, 0.12);
+  }
+  .wb-slot.filled {
+    background: var(--surface);
+    color: var(--primary);
+    border-color: var(--primary-border);
+    border-style: solid;
+  }
+  .wb-slot.ok {
+    background: var(--ok-soft);
+    color: var(--ok);
+    border-color: var(--ok);
+    border-style: solid;
+  }
+  .wb-slot.bad {
+    background: var(--bad-soft);
+    color: var(--bad);
+    border-color: var(--bad);
+    border-style: solid;
+    text-decoration: line-through;
+  }
+  .wb-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    margin-top: 6px;
+  }
+  .wb-chip {
+    border: 1.5px solid #d5cfc2;
+    border-bottom-width: 3px;
+    background: var(--surface);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.08s ease, background 0.12s ease, opacity 0.12s ease;
+    user-select: none;
+  }
+  .wb-chip:hover { border-color: var(--primary-border); background: #f8fbf9; }
+  .wb-chip:active { transform: translateY(1px); }
+  .wb-chip.used {
+    opacity: 0.28;
+    pointer-events: none;
+    background: var(--surface-2);
+    border-style: dashed;
+  }
+  .wb-ans-list {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 8px 10px;
+    line-height: 1.6;
+  }
+  .term-parts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .term-part {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .term-part-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    border-radius: 6px;
+    padding: 1px 6px;
+    white-space: nowrap;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .memo-core-tip {
+    margin-top: 10px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+  .memo-phase-badge {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-color: #93c5fd;
+  }
+  .memo-phase-quiz {
+    background: #fce7f3;
+    color: #be185d;
+    border-color: #f9a8d4;
+  }
+  .memo-result-banner {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .memo-result-banner.ok { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+  .memo-result-banner.bad { background: var(--bad-soft); border-color: var(--bad-border); color: var(--bad); }
+  .memo-result-tip {
+    color: var(--text);
+    font-size: 12.5px;
+    opacity: 0.9;
+    line-height: 1.5;
+  }
+  .rate-sub {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 500;
+    opacity: 0.85;
+    margin-top: 1px;
+  }
+  .btn-rate {
+    padding: 7px 6px;
+    line-height: 1.2;
+  }
+  .home-pill-due {
+    background: #ede9fe;
+    color: #5b21b6;
+    border-color: #c4b5fd;
+    font-weight: 700;
+  }
+  .memo-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 12px 0 16px;
+  }
+  .memo-stat-cell {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .memo-stat-cell strong { display: block; font-size: 18px; color: var(--text); }
+  .memo-stat-cell span { font-size: 11.5px; color: var(--text-muted); }
+
+  .reset-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .reset-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-2);
+  }
+  .reset-item-info { min-width: 0; }
+  .reset-item-info strong { display: block; font-size: 13px; color: var(--text); }
+  .reset-item-info small { display: block; font-size: 11px; color: var(--text-muted); }
+  .reset-item-danger { background: var(--bad-soft); border-color: var(--bad-border); }
+  .btn-reset-sm {
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .quiz-toolbar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .quiz-toolbar-wrap .drawer-toggle-row { flex: 1; min-width: 0; }
+
   @media (max-width: 640px) {
     .home-grid { grid-template-columns: 1fr; }
     .app { padding: env(safe-area-inset-top, 0px) 12px 16px; }
@@ -1264,14 +1542,17 @@
   <!-- Quiz View (Objective MCQ) -->
   <main id="viewQuiz" class="hidden">
     <!-- Single-line collapsible filter & stats bar (collapsed by default) -->
-    <div class="drawer-toggle-row" id="btnToggleTools" role="button" tabindex="0" aria-expanded="false">
-      <div class="drawer-summary" id="drawerSummary">
-        <strong id="summaryTypeMode">全部 · 智能强化</strong>
-        <span id="summaryStats">· 共 300 题</span>
-      </div>
-      <div class="drawer-action">
-        <span id="drawerToggleLabel">筛选</span>
-        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    <div class="quiz-toolbar-wrap">
+      <button class="back-home-btn" id="btnQuizBackHome">‹ 目录</button>
+      <div class="drawer-toggle-row" id="btnToggleTools" role="button" tabindex="0" aria-expanded="false">
+        <div class="drawer-summary" id="drawerSummary">
+          <strong id="summaryTypeMode">全部 · 智能强化</strong>
+          <span id="summaryStats">· 共 300 题</span>
+        </div>
+        <div class="drawer-action">
+          <span id="drawerToggleLabel">筛选</span>
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
       </div>
     </div>
 
@@ -1379,7 +1660,6 @@
       <div class="action-dock-inner">
         <button class="btn" id="btnPrev">上一题</button>
         <div class="action-dock-right">
-          <button class="btn hidden" id="btnSubmitMulti">提交答案</button>
           <button class="btn btn-primary btn-next-main" id="btnNext">下一题</button>
         </div>
       </div>
@@ -1449,7 +1729,10 @@
         <strong id="memoScopeLabel">名词解释</strong>
         <span id="memoProgressLabel">· 0 / 23</span>
       </div>
-      <button class="mini-btn" id="btnMemoOrderToggle" title="切换顺序/乱序">顺序</button>
+      <div class="memo-mode-seg" role="tablist" aria-label="学习模式">
+        <button id="btnMemoStudyMode" class="active" data-mmode="cycle" title="学 3 张后自动插随堂测">学练循环</button>
+        <button id="btnMemoTestMode" data-mmode="quiz" title="跳过看书直接测验">直测</button>
+      </div>
     </div>
 
     <div class="progress-track" title="当前分组掌握分布：绿=已会，黄=模糊，红=待巩固">
@@ -1463,6 +1746,7 @@
         <div class="card-meta">
           <div class="badges" id="memoBadges"></div>
           <div class="card-tools">
+            <button class="mini-btn" id="btnMemoOrderToggle" title="切换顺序/乱序">乱序</button>
             <button class="mini-btn" id="btnMemoModeToggle" title="切换挖空/全文显示">挖空</button>
             <button class="mini-btn" id="btnMemoStar" title="标星重点">标星</button>
           </div>
@@ -1476,8 +1760,10 @@
       <section class="empty-state hidden" id="memoEmptyState">
         <h3 id="memoEmptyTitle">本组已完成</h3>
         <p id="memoEmptyDesc">你可以再来一轮，或返回目录选择其他题型。</p>
+        <div class="memo-stat-grid hidden" id="memoEmptyStats"></div>
         <div class="empty-actions">
           <button class="btn btn-primary" id="btnMemoRestart">再来一轮</button>
+          <button class="btn hidden" id="btnMemoRetryWrong">重测本轮错项</button>
           <button class="btn" id="btnMemoEmptyCatalog">返回目录</button>
         </div>
       </section>
@@ -1487,10 +1773,12 @@
       <div class="action-dock-inner">
         <button class="btn" id="btnMemoPrev" style="padding:10px 12px;">上一张</button>
         <button class="btn btn-primary btn-next-main hidden" id="btnMemoReveal">查看答案</button>
+        <button class="btn btn-primary btn-next-main hidden" id="btnMemoSubmit">提交判分</button>
+        <button class="btn btn-primary btn-next-main hidden" id="btnMemoNext">下一张</button>
         <div class="memo-rate-group" id="memoRateGroup">
-          <button class="btn-rate btn-rate-again" data-rate="again">忘了</button>
-          <button class="btn-rate btn-rate-fuzzy" data-rate="fuzzy">模糊</button>
-          <button class="btn-rate btn-rate-good" data-rate="good">会了</button>
+          <button class="btn-rate btn-rate-again" data-rate="again">忘了<span class="rate-sub">马上多出</span></button>
+          <button class="btn-rate btn-rate-fuzzy" data-rate="fuzzy">模糊<span class="rate-sub">稍后再测</span></button>
+          <button class="btn-rate btn-rate-good" data-rate="good">记住<span class="rate-sub">本批抽测</span></button>
         </div>
       </div>
     </div>
@@ -1509,21 +1797,21 @@
     <div class="setting-row">
       <div class="setting-info">
         <strong>选项乱序</strong>
-        <small>每次打乱 A–E 顺序，防止死记位置</small>
+        <small>客观题每次打乱 A–E 顺序，防止死记位置</small>
       </div>
       <label class="switch"><input type="checkbox" id="optShuffleOpts" checked /><span class="slider"></span></label>
     </div>
     <div class="setting-row">
       <div class="setting-info">
         <strong>答对自动下一题</strong>
-        <small>答对短暂延迟自动跳转；答错停留在当前题</small>
+        <small>仅客观题生效；答错停留在当前题看解析</small>
       </div>
       <label class="switch"><input type="checkbox" id="optAutoNext" checked /><span class="slider"></span></label>
     </div>
     <div class="setting-row">
       <div class="setting-info">
         <strong>自动跳转延迟</strong>
-        <small>答对后等待时间</small>
+        <small>客观题答对后等待时间</small>
       </div>
       <select class="select-pill" id="optAutoDelay">
         <option value="800">0.8 秒</option>
@@ -1534,16 +1822,49 @@
     <div class="setting-row">
       <div class="setting-info">
         <strong>提示音效</strong>
-        <small>答对/答错轻量反馈音（离线合成）</small>
+        <small>全局反馈音（客观题与主观题均生效）</small>
       </div>
       <label class="switch"><input type="checkbox" id="optSound" checked /><span class="slider"></span></label>
     </div>
-    <div class="setting-row" style="padding-top:12px;">
-      <div class="setting-info">
-        <strong>重置全部学习记录</strong>
-        <small>清空正确率、错题本、笔记与收藏</small>
+    <div style="padding-top:12px;">
+      <div style="font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:4px;">分模块单独重置</div>
+      <div class="reset-list" id="resetList">
+        <div class="reset-item">
+          <div class="reset-item-info">
+            <strong>客观题 · 单选（300 题）</strong>
+            <small id="resetMetaObj">暂无记录</small>
+          </div>
+          <button class="btn btn-danger btn-reset-sm" data-reset-scope="obj">重置</button>
+        </div>
+        <div class="reset-item">
+          <div class="reset-item-info">
+            <strong>主观题 · 名词解释（23 题）</strong>
+            <small id="resetMetaTerm">暂无记录</small>
+          </div>
+          <button class="btn btn-danger btn-reset-sm" data-reset-scope="term">重置</button>
+        </div>
+        <div class="reset-item">
+          <div class="reset-item-info">
+            <strong>主观题 · 核心填空（58 题）</strong>
+            <small id="resetMetaCloze">暂无记录</small>
+          </div>
+          <button class="btn btn-danger btn-reset-sm" data-reset-scope="cloze">重置</button>
+        </div>
+        <div class="reset-item">
+          <div class="reset-item-info">
+            <strong>主观题 · 重点问答题（8 道）</strong>
+            <small id="resetMetaEssay">暂无记录</small>
+          </div>
+          <button class="btn btn-danger btn-reset-sm" data-reset-scope="essay">重置</button>
+        </div>
+        <div class="reset-item reset-item-danger">
+          <div class="reset-item-info">
+            <strong>全部记录（客观 + 主观）</strong>
+            <small id="resetMetaAll">清空所有进度、错题本、笔记与收藏</small>
+          </div>
+          <button class="btn btn-danger btn-reset-sm" data-reset-scope="all">全部清空</button>
+        </div>
       </div>
-      <button class="btn btn-danger" id="btnAskReset" style="padding:6px 12px;font-size:12.5px;">重置进度</button>
     </div>
   </div>
 </div>
@@ -1551,18 +1872,13 @@
 <!-- Confirm Reset Modal -->
 <div class="modal-backdrop" id="confirmModal">
   <div class="modal" style="max-width:340px;text-align:center;">
-    <h3 style="justify-content:center;">确认清空全部进度？</h3>
-    <p style="color:var(--text-muted);font-size:13px;margin:0 0 16px;">这将重置所有题目的对错统计、错题本、收藏和助记笔记，操作不可撤销。</p>
+    <h3 style="justify-content:center;" id="confirmResetTitle">确认重置进度？</h3>
+    <p style="color:var(--text-muted);font-size:13px;margin:0 0 16px;" id="confirmResetDesc">操作不可撤销。</p>
     <div style="display:flex;justify-content:center;gap:10px;">
       <button class="btn" id="btnCancelReset">取消</button>
       <button class="btn btn-danger" id="btnConfirmReset">确认重置</button>
     </div>
   </div>
-</div>
-
-<!-- Lightbox -->
-<div class="modal-backdrop" id="imgModal">
-  <img id="imgModalTarget" class="lightbox-img" alt="题目配图放大" src="" />
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1948,7 +2264,6 @@ function renderEmptyState() {
 
   document.getElementById('btnPrev').disabled = state.histIdx < 0;
   document.getElementById('btnNext').disabled = true;
-  document.getElementById('btnSubmitMulti').classList.add('hidden');
 
   if (state.mode === 'quick' && pool.length > 0 && state.quickPass) {
     const qp = state.quickPass;
@@ -2071,7 +2386,6 @@ function renderCard() {
     btn.addEventListener('click', () => onOptionClick(Number(btn.dataset.orig)));
   });
 
-  document.getElementById('btnSubmitMulti').classList.add('hidden');
   document.getElementById('btnPrev').disabled = state.histIdx <= 0;
 
   const fb = document.getElementById('feedbackBox');
@@ -2577,6 +2891,7 @@ document.querySelectorAll('#modeChips .chip').forEach(chip => {
   });
 });
 
+document.getElementById('btnQuizBackHome').addEventListener('click', () => switchView('home'));
 document.getElementById('btnPrev').addEventListener('click', goPrev);
 document.getElementById('btnNext').addEventListener('click', goNext);
 
@@ -2693,6 +3008,7 @@ document.getElementById('btnSound').addEventListener('click', () => {
 
 document.getElementById('btnSettings').addEventListener('click', () => {
   syncSettingsUI();
+  if (typeof updateResetMeta === 'function') updateResetMeta();
   document.getElementById('settingsModal').classList.add('open');
 });
 document.getElementById('btnCloseSettings').addEventListener('click', () => {
@@ -2701,18 +3017,22 @@ document.getElementById('btnCloseSettings').addEventListener('click', () => {
 document.getElementById('settingsModal').addEventListener('click', (e) => {
   if (e.target.id === 'settingsModal') e.currentTarget.classList.remove('open');
 });
-document.getElementById('imgModal').addEventListener('click', () => {
-  document.getElementById('imgModal').classList.remove('open');
-});
 
 document.getElementById('optShuffleOpts').addEventListener('change', e => { state.settings.shuffleOpts = e.target.checked; saveState(); });
 document.getElementById('optAutoNext').addEventListener('change', e => { state.settings.autoNext = e.target.checked; saveState(); });
 document.getElementById('optAutoDelay').addEventListener('change', e => { state.settings.autoDelay = Number(e.target.value); saveState(); });
 document.getElementById('optSound').addEventListener('change', e => { state.settings.sound = e.target.checked; saveState(); syncSettingsUI(); });
 
-document.getElementById('btnAskReset').addEventListener('click', () => document.getElementById('confirmModal').classList.add('open'));
-document.getElementById('btnCancelReset').addEventListener('click', () => document.getElementById('confirmModal').classList.remove('open'));
-document.getElementById('btnConfirmReset').addEventListener('click', () => {
+const RESET_INFO = {
+  obj: { title: '确认重置「客观题」进度？', desc: '仅清空 300 道单选题的对错记录、错题本、收藏、助记与乱序快过进度，不影响主观题。' },
+  term: { title: '确认重置「名词解释」进度？', desc: '仅清空 23 道名词解释的学习记录、待巩固与收藏，不影响其他部分。' },
+  cloze: { title: '确认重置「核心填空」进度？', desc: '仅清空 58 道核心填空的学习记录、待巩固与收藏，不影响其他部分。' },
+  essay: { title: '确认重置「重点问答题」进度？', desc: '仅清空 8 道重点问答题的学习记录、待巩固与收藏，不影响其他部分。' },
+  all: { title: '确认清空「全部」学习记录？', desc: '将同时重置客观题与所有主观题的进度、错题本、待巩固、笔记与收藏，操作不可撤销。' }
+};
+let pendingResetScope = null;
+
+function resetObjectiveProgress() {
   state.progress = {};
   state.sessionStats = { answered: 0, correct: 0 };
   state.streak = 0;
@@ -2725,24 +3045,78 @@ document.getElementById('btnConfirmReset').addEventListener('click', () => {
   state.history = [];
   state.histIdx = -1;
   saveState();
+  rebuildQueue();
+}
+
+document.querySelectorAll('[data-reset-scope]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const scope = btn.dataset.resetScope;
+    const info = RESET_INFO[scope];
+    if (!info) return;
+    pendingResetScope = scope;
+    document.getElementById('confirmResetTitle').textContent = info.title;
+    document.getElementById('confirmResetDesc').textContent = info.desc;
+    document.getElementById('confirmModal').classList.add('open');
+  });
+});
+
+document.getElementById('btnCancelReset').addEventListener('click', () => {
+  pendingResetScope = null;
+  document.getElementById('confirmModal').classList.remove('open');
+});
+document.getElementById('confirmModal').addEventListener('click', (e) => {
+  if (e.target.id === 'confirmModal') {
+    pendingResetScope = null;
+    e.currentTarget.classList.remove('open');
+  }
+});
+document.getElementById('btnConfirmReset').addEventListener('click', () => {
+  const scope = pendingResetScope;
+  pendingResetScope = null;
   document.getElementById('confirmModal').classList.remove('open');
   document.getElementById('settingsModal').classList.remove('open');
-  rebuildQueue();
-  switchView('quiz');
-  loadQuestion();
-  showToast('已重置全部进度');
+  if (!scope) return;
+
+  if (scope === 'obj' || scope === 'all') {
+    resetObjectiveProgress();
+  }
+  if ((scope === 'term' || scope === 'cloze' || scope === 'essay' || scope === 'all') && typeof resetMemoScope === 'function') {
+    resetMemoScope(scope);
+  }
+
+  // 停留在当前视图并刷新对应 UI，不强制跳转
+  if (scope === 'obj' || scope === 'all') loadQuestion();
+  updateStats();
+  if (typeof updateWrongCounts === 'function') updateWrongCounts();
+  if (state.view === 'home' && typeof renderHomeDirectory === 'function') renderHomeDirectory();
+  if (state.view === 'overview') renderOverview();
+  if (state.view === 'wrong') {
+    renderWrongBook();
+    if (typeof renderWrongMemoList === 'function') renderWrongMemoList();
+  }
+
+  const labels = { obj: '客观题', term: '名词解释', cloze: '核心填空', essay: '重点问答题', all: '全部' };
+  showToast(`已重置「${labels[scope] || ''}」进度`);
 });
 
 document.addEventListener('keydown', (e) => {
+  const confirmOpen = document.getElementById('confirmModal').classList.contains('open');
+  const settingsOpen = document.getElementById('settingsModal').classList.contains('open');
   if (e.key === 'Escape') {
+    pendingResetScope = null;
     document.getElementById('confirmModal').classList.remove('open');
     document.getElementById('settingsModal').classList.remove('open');
-    document.getElementById('imgModal').classList.remove('open');
     return;
   }
+  if (confirmOpen || settingsOpen) return;
   if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
-  if (state.view !== 'quiz' || !state.current) return;
+
   const k = e.key.toLowerCase();
+  if (state.view === 'memo') {
+    if (typeof handleMemoKeydown === 'function') handleMemoKeydown(e, k);
+    return;
+  }
+  if (state.view !== 'quiz' || !state.current) return;
 
   if (k === 's') { document.getElementById('btnStar').click(); return; }
   if (k === 'enter' || k === ' ') {
@@ -2774,10 +3148,12 @@ syncFilterUI();
 rebuildQueue();
 
 // ========================
-// Memo / Subjective Study & Unified Home Directory
+// Memo / Subjective Baicizhan Learn-Test Loop + Duolingo Word Bank
+// (Pure count-based reinforcement — ZERO fake multi-day timers!)
 // ========================
-const MEMO_CATALOG = [{"id": "micro-immuno-memo", "title": "微生物与免疫学考前速记", "subtitle": "名解 · 填空 · 问答（精修版）", "groups": [{"id": "grp-term", "type": "term", "title": "名词解释", "tag": "3分/题", "sections": [{"id": "term-immuno", "title": "免疫学高频名解", "items": [{"id": "m-t-01", "type": "term", "title": "抗原（Ag）", "cue": "定义 · 双特性 · 分类举例", "body": "能刺激机体产生适应性免疫应答，并能与免疫应答产物特异性结合的物质，具备{{免疫原性}}和{{免疫反应性}}。分为完全抗原（如细菌外毒素）和{{半抗原}}（如青霉烯酸，需结合载体蛋白才具免疫原性）。"}, {"id": "m-t-02", "type": "term", "title": "抗体（Ab）", "cue": "来源 · 五类 · 代表功能", "body": "B 细胞分化为{{浆细胞}}后分泌的、能与相应抗原特异性结合的球蛋白（又称免疫球蛋白，Ig）。按重链分为 {{IgG、IgM、IgA、IgD、IgE}} 五类，具有中和毒素、激活补体及调理吞噬等功能（如 IgG 可通过胎盘，sIgA 参与黏膜免疫）。"}, {"id": "m-t-03", "type": "term", "title": "抗原决定基（抗原表位）", "cue": "定义 · 线性 vs 构象 · 举例", "body": "抗原分子中决定免疫应答特异性的最小结构与功能单位（通常由 5～15 个氨基酸或 5～7 个多糖残基组成）。分为{{线性表位}}（多为 T 细胞表位，受 MHC 限制）和{{构象表位}}（多为 B 细胞表位，可直接结合 BCR），如 A、B 型血红细胞抗原仅差一个单糖残基。"}, {"id": "m-t-04", "type": "term", "title": "超抗原（SAg）", "cue": "激活比例 · 是否需加工 · 桥联位点", "body": "只需极低剂量即可非特异性激活大量（{{2%～20%}}）T/B 细胞克隆并引发强烈免疫应答的物质。它无需 APC 加工，可直接桥联 APC 的 MHC II 类分子与 T 细胞 {{TCR Vβ 链}}（如金黄色葡萄球菌肠毒素、表皮剥脱毒素）。"}, {"id": "m-t-05", "type": "term", "title": "补体（C）", "cue": "三条途径 · 终产物 · 代表作用", "body": "存在于血清、组织液及细胞膜表面的蛋白反应系统，生理状态下多以无活性酶前体存在。通过经典、旁路和 {{MBL}} 三条途径激活，最终形成{{膜攻击复合物（MAC）}}裂解靶细胞，并介导调理吞噬与炎症反应（如 C3a、C5a 为过敏毒素）。"}, {"id": "m-t-06", "type": "term", "title": "MHC 与 HLA", "cue": "人类简称 · I/II 类提呈 · 临床意义", "body": "MHC（主要组织相容性复合体）是决定移植相容性、编码免疫应答分子的紧密连锁基因群；人类的 MHC 称为 {{HLA}}，具有高度多态性。I 类分子提呈{{内源性抗原}}给 CD8⁺T 细胞，II 类分子提呈{{外源性抗原}}给 CD4⁺T 细胞。临床上 HLA 配型直接决定器官或骨髓移植的成败。"}, {"id": "m-t-07", "type": "term", "title": "自然杀伤细胞（NK 细胞）", "cue": "关键特征 · 识别方式 · 杀伤途径", "body": "又称大颗粒淋巴细胞，是{{无需抗原致敏}}即可直接杀伤靶细胞的固有免疫细胞。通过识别靶细胞是否缺失 {{MHC I 类分子}}，借助穿孔素/颗粒酶、Fas/FasL 及 {{ADCC}} 效应杀伤细胞，在抗病毒早期和抗肿瘤免疫监视中起关键作用。"}, {"id": "m-t-08", "type": "term", "title": "单核吞噬细胞系统（MPS）", "cue": "组成 · 核心功能 · 组织别名", "body": "由骨髓髓样干细胞衍生的免疫细胞群，包括骨髓前单核细胞、外周血单核细胞及组织巨噬细胞（Mφ）。主要功能为吞噬杀伤病原体、加工提呈抗原及分泌细胞因子。肝脏中称{{库普弗细胞}}，肺泡中称{{尘细胞}}，神经组织中称小胶质细胞。"}, {"id": "m-t-09", "type": "term", "title": "抗原提呈细胞（APC）", "cue": "三种专职 APC · 最强 APC", "body": "指能摄取、加工抗原，并以抗原肽-MHC 复合物形式提呈给 T 细胞以启动免疫应答的细胞。专职 APC 包括{{树突状细胞（DC）}}、巨噬细胞和 B 细胞（表达 MHC II 类分子）；非专职 APC 如内皮细胞。其中 {{DC}} 是唯一能激活初始 T 细胞的 APC（如皮肤朗格汉斯细胞）。"}, {"id": "m-t-10", "type": "term", "title": "免疫耐受", "cue": "核心特点 · 主要机制 · 经典例子", "body": "机体免疫系统接触某种抗原后表现出的{{特异性}}免疫无应答或低应答，但对其他抗原仍保持正常应答，是维持免疫自稳的重要机制。分为先天自身耐受和后天获得性耐受，主要通过{{中枢克隆清除}}和外周抑制形成。如 Owen 观察到的异卵双胎小牛互不排斥对方血细胞。"}, {"id": "m-t-11", "type": "term", "title": "超敏反应", "cue": "本质 · 四型介导成分", "body": "机体再次接触某些抗原后发生的导致生理功能紊乱和/或组织细胞损伤的病理性适应性免疫应答。分为四型：I 型（{{IgE}} 介导，如青霉素过敏性休克）、II 型（{{IgG/IgM}} 介导，如输血反应）、III 型（{{免疫复合物}}型，如血清病）和 IV 型（{{T 细胞}}介导，如结核菌素试验）。"}]}, {"id": "term-micro", "title": "微生物学高频名解", "items": [{"id": "m-t-12", "type": "term", "title": "真菌", "cue": "细胞壁成分 · 微生物类型 · 分类", "body": "一类有核膜、核仁及完整细胞器，细胞壁含{{几丁质}}或纤维素（无肽聚糖）、不含叶绿素的{{真核细胞型}}微生物。分为单细胞真菌（酵母菌，出芽繁殖）和多细胞真菌（霉菌，由菌丝和孢子组成），如白假丝酵母菌、产黄青霉。"}, {"id": "m-t-13", "type": "term", "title": "中介体", "cue": "来源 · 别名 · 主要功能", "body": "又称间体，是由细菌{{细胞质膜}}向内褶皱形成的囊状结构，多见于革兰氏阳性（G⁺）菌及放线菌。因富含呼吸酶，有“{{拟线粒体}}”之称，且与细菌 DNA 的复制、分配及细胞分裂密切相关。"}, {"id": "m-t-14", "type": "term", "title": "芽孢", "cue": "性质 · 抗热核心物质 · 医学意义", "body": "某些革兰氏阳性菌在不利环境下脱水浓缩形成的{{休眠小体}}（非繁殖方式）。因含水量极低且富含{{吡啶二羧酸钙（DPA-Ca）}}，对热和化学药物抵抗力极强（如炭疽芽孢杆菌、破伤风梭菌）。医学上常以{{杀死芽孢}}作为灭菌彻底的指标。"}, {"id": "m-t-15", "type": "term", "title": "质粒", "cue": "本质 · F / R / Col 对应功能", "body": "细菌{{染色体以外}}的遗传物质，为闭合环状双链 DNA，可自主复制，非生存所必需。按功能分为 F 质粒（编码{{性菌毛}}）、R 质粒（{{耐药性}}）和 Col 质粒（编码大肠菌素），基因工程中常用作载体。"}, {"id": "m-t-16", "type": "term", "title": "转化", "cue": "摄取对象 · 经典实验", "body": "处于感受态的受体菌直接摄取环境中供体菌{{游离 DNA 片段}}并重组，获得新遗传性状的过程（如{{格里菲斯}}肺炎链球菌试验中 R 型菌转化为致病 S 型菌）。"}, {"id": "m-t-17", "type": "term", "title": "转导", "cue": "媒介 · 普遍 vs 局限", "body": "以{{噬菌体}}为媒介将供体菌 DNA 转移至受体菌并发生重组的过程。分为{{普遍转导}}（转移任意基因）和{{局限转导}}（温和噬菌体错误切离，仅转移特定基因，如 λ 噬菌体转导大肠杆菌 gal 基因）。"}, {"id": "m-t-18", "type": "term", "title": "消毒", "cue": "对象范围 · 关键区别", "body": "用物理或化学方法杀灭传播媒介上的{{病原微生物}}使其无害化，但{{芽孢}}不一定被杀死（如 75% 乙醇消毒皮肤、巴氏消毒法）。"}, {"id": "m-t-19", "type": "term", "title": "灭菌", "cue": "对象范围 · 典型参数", "body": "杀灭物体上包括{{芽孢}}在内的一切微生物，使之达到{{无菌状态}}（如 121℃ 高压蒸汽灭菌法处理手术器械、⁶⁰Co 辐射灭菌）。"}, {"id": "m-t-20", "type": "term", "title": "杀细胞效应", "cue": "发生机制 · 常见病毒类型", "body": "指病毒在宿主细胞内大量复制释放子代时，因阻断宿主细胞核酸与蛋白质合成而导致细胞{{裂解死亡}}的现象。主要见于{{无包膜病毒}}，如脊髓灰质炎病毒、腺病毒等。"}, {"id": "m-t-21", "type": "term", "title": "HIV 与 AIDS", "cue": "病毒类型 · 结合蛋白与靶细胞", "body": "HIV 是引起艾滋病（AIDS）的{{逆转录病毒}}。病毒通过包膜 {{gp120}} 特异性结合并破坏 {{CD4⁺T 淋巴细胞}}，造成严重免疫缺陷。主要经性、血液和母婴传播，常并发 Kaposi 肉瘤。"}, {"id": "m-t-22", "type": "term", "title": "水平传播", "cue": "定义 · 典型途径", "body": "病原体在人群{{不同个体间}}的传播，如经飞沫（流感病毒）、{{粪-口}}途径（肠道病毒）或破损皮肤黏膜传播。"}, {"id": "m-t-23", "type": "term", "title": "垂直传播", "cue": "途径 · 典型代表", "body": "病原体经{{胎盘、产道或哺乳}}由亲代直接传给子代的方式，易致胎儿畸形或流产，如风疹病毒、巨细胞病毒、HIV 及 HBV。"}]}]}, {"id": "grp-cloze", "type": "cloze", "title": "核心填空", "tag": "1分/空", "sections": [{"id": "cloze-4-2-immuno", "title": "4.2 免疫学填空", "items": [{"id": "m-c-01", "type": "cloze", "title": "微生物三大种类", "body": "按细胞结构，微生物分为非细胞型微生物、{{原核细胞型}}微生物和{{真核细胞型}}微生物。"}, {"id": "m-c-02", "type": "cloze", "title": "免疫系统组成", "body": "免疫系统由免疫器官、{{免疫细胞}}和{{免疫分子}}三部分组成。"}, {"id": "m-c-03", "type": "cloze", "title": "中枢免疫器官", "body": "人体的中枢免疫器官包括{{骨髓}}和{{胸腺}}（T 细胞在胸腺发育成熟，B 细胞在骨髓成熟）。"}, {"id": "m-c-04", "type": "cloze", "title": "外周免疫器官", "body": "人体的外周免疫器官包括淋巴结、{{脾脏}}（人体最大）和{{黏膜免疫系统}}。"}, {"id": "m-c-05", "type": "cloze", "title": "免疫系统三大功能", "body": "免疫系统的三大功能为免疫防御、{{免疫自稳}}（失调致自身免疫病）和{{免疫监视}}（低下易生肿瘤）。"}, {"id": "m-c-06", "type": "cloze", "title": "抗原的基本特性", "body": "完全抗原具备两个基本特性：{{免疫原性}}（刺激产生应答）和{{免疫反应性}}（与产物结合）。"}, {"id": "m-c-07", "type": "cloze", "title": "抗原按亲缘关系分类", "body": "抗原按与机体亲缘关系分为异种抗原、{{同种异型}}抗原、自身抗原和{{异嗜性}}抗原。"}, {"id": "m-c-08", "type": "cloze", "title": "抗体五类核心特征", "body": "五类 Ig 中，血清含量最高且再次应答主力军是 {{IgG}}；引发 I 型超敏反应的是 {{IgE}}；提示近期感染且最早合成的是 {{IgM}}。"}, {"id": "m-c-09", "type": "cloze", "title": "黏膜免疫抗体", "body": "参与呼吸道、消化道等黏膜局部抗感染的主要抗体是 {{sIgA}}（分泌型 IgA）。"}, {"id": "m-c-10", "type": "cloze", "title": "人工制备抗体三代", "body": "人工制备抗体的三代技术依次为：多克隆抗体、{{单克隆抗体}}（杂交瘤技术）和{{基因工程抗体}}。"}, {"id": "m-c-11", "type": "cloze", "title": "补体激活途径与过敏毒素", "body": "补体激活的三条途径为经典途径、旁路途径和 {{MBL}} 途径；具有过敏毒素作用的裂解碎片为 {{C3a、C5a}}、C4a。"}, {"id": "m-c-12", "type": "cloze", "title": "MHC“1×8、2×4”规律", "body": "MHC I 类分子与 {{CD8}} 结合，提呈内源性抗原，轻链为 {{β2 微球蛋白}}；MHC II 类分子与 {{CD4}} 结合，提呈外源性抗原。"}, {"id": "m-c-13", "type": "cloze", "title": "集落刺激因子缩写", "body": "粒细胞-巨噬细胞集落刺激因子简写为 {{GM-CSF}}；干细胞因子简写为 {{SCF}}。"}, {"id": "m-c-14", "type": "cloze", "title": "三种专职 APC", "body": "三种专职抗原提呈细胞（APC）为：{{树突状细胞（DC）}}、巨噬细胞（Mφ）和 {{B 细胞}}。"}, {"id": "m-c-15", "type": "cloze", "title": "T 细胞活化第二信号", "body": "T 细胞活化的第一信号由 TCR-CD3 识别 pMHC 提供；第二信号由 APC 表面的 {{B7（CD80/CD86）}} 与 T 细胞表面的 {{CD28}} 结合提供。"}, {"id": "m-c-16", "type": "cloze", "title": "B 细胞活化第二信号", "body": "B 细胞活化的第二信号由活化 Th 细胞表面的 {{CD40L}} 与 B 细胞表面的 {{CD40}} 结合提供。"}, {"id": "m-c-17", "type": "cloze", "title": "Treg 标志与抑制因子", "body": "调节性 T 细胞（Treg）高表达 CD25 和 {{Foxp3}}，分泌 {{IL-10}} 和 TGF-β 发挥免疫抑制作用。"}]}, {"id": "cloze-4-2-micro", "title": "4.2 微生物学填空", "items": [{"id": "m-c-18", "type": "cloze", "title": "细菌基本形态", "body": "细菌的三种基本形态是球菌、杆菌和{{螺形菌}}。"}, {"id": "m-c-19", "type": "cloze", "title": "基因转移与重组方式", "body": "细菌基因转移与重组方式包括转化、{{转导}}（噬菌体介导）、{{接合}}（性菌毛介导）和溶原性转换。"}, {"id": "m-c-20", "type": "cloze", "title": "质粒类型对应", "body": "编码性菌毛的是 {{F 质粒}}，传递耐药性的是 {{R 质粒}}，编码大肠菌素的是 Col 质粒。"}, {"id": "m-c-21", "type": "cloze", "title": "细菌毒力构成", "body": "细菌毒力由{{侵袭力}}与{{毒素}}（外毒素、内毒素）两部分构成。"}, {"id": "m-c-22", "type": "cloze", "title": "严格活细胞内寄生原核菌", "body": "严格活细胞内寄生的原核细胞型微生物是{{立克次体}}和{{衣原体}}。"}, {"id": "m-c-23", "type": "cloze", "title": "放线菌土腥味物质", "body": "链霉菌等放线菌产生的特征性土腥味物质叫 {{geosmin（土臭素）}}。"}, {"id": "m-c-24", "type": "cloze", "title": "药敏试验核心指标", "body": "药敏试验两大核心指标：{{MIC}}（最小抑菌浓度）和 {{MBC}}（最小杀菌浓度）。"}, {"id": "m-c-25", "type": "cloze", "title": "病毒基本结构与亚病毒", "body": "病毒核心（核酸）与衣壳（蛋白质）共同组成{{核衣壳}}；不含核酸的传染性蛋白粒子称为{{朊粒}}。"}, {"id": "m-c-26", "type": "cloze", "title": "病毒复制周期六步", "body": "病毒复制周期依次为：吸附、穿入、{{脱壳}}、生物合成、{{装配}}、释放。"}, {"id": "m-c-27", "type": "cloze", "title": "流感病毒刺突与变异", "body": "流感病毒包膜上的两种刺突为{{血凝素（HA）}}和{{神经氨酸酶（NA）}}；大流行常由{{抗原性转换}}引起。"}, {"id": "m-c-28", "type": "cloze", "title": "脊灰疫苗 Salk 与 Sabin", "body": "脊髓灰质炎灭活疫苗为 {{IPV}}（Salk 株）；口服减毒活疫苗为 {{OPV}}（Sabin 株）。"}, {"id": "m-c-29", "type": "cloze", "title": "丁型肝炎病毒特点", "body": "丁型肝炎病毒（HDV）属于{{缺陷病毒}}，必须在 {{HBV}} 辅助下才能复制。"}, {"id": "m-c-30", "type": "cloze", "title": "化脓性球菌 G⁺/G⁻", "body": "常见 G⁻ 化脓性球菌主要有脑膜炎奈瑟菌和{{淋病奈瑟菌}}。"}]}, {"id": "cloze-4-3", "title": "4.3 高频补充填空", "items": [{"id": "m-c-31", "type": "cloze", "title": "T / NK 细胞标志", "body": "T 细胞共有特征性标志为 {{CD3}}；NK 细胞表面标志为 {{CD16}} 和 CD56。"}, {"id": "m-c-32", "type": "cloze", "title": "B 细胞受体与 EB 病毒受体", "body": "B 细胞共受体包含 CD19/CD21/CD81，其中 {{CD21}} 也是 {{EB 病毒}}的受体。"}, {"id": "m-c-33", "type": "cloze", "title": "造血干细胞标志", "body": "造血干细胞的典型表面标志为 {{CD34}} 和 CD117。"}, {"id": "m-c-34", "type": "cloze", "title": "关键细胞因子功能", "body": "T 细胞生长因子是 {{IL-2}}；诱导 Th2 分化及 IgE 产生的是 {{IL-4}}；诱导 Th1 分化的是 IL-12 和 {{IFN-γ}}。"}, {"id": "m-c-35", "type": "cloze", "title": "I / II 型干扰素", "body": "I 型干扰素包括 {{IFN-α、IFN-β}}（以抗病毒为主）；II 型干扰素为 {{IFN-γ}}（以免疫调节为主）。"}, {"id": "m-c-36", "type": "cloze", "title": "细菌细胞壁特有成分", "body": "G⁺ 菌细胞壁特有成分是{{磷壁酸}}；G⁻ 菌外膜脂多糖（LPS）的毒性活性中心是{{脂质 A}}。"}, {"id": "m-c-37", "type": "cloze", "title": "溶菌酶与青霉素靶点", "body": "溶菌酶切断肽聚糖的 {{β-1,4 糖苷键}}；青霉素与 {{PBP}}（青霉素结合蛋白）结合抑制肽聚糖交联。"}, {"id": "m-c-38", "type": "cloze", "title": "支原体菌落形态", "body": "支原体缺乏{{细胞壁}}，在固体培养基上形成典型的“{{油煎蛋}}”状菌落。"}, {"id": "m-c-39", "type": "cloze", "title": "衣原体发育周期两形态", "body": "衣原体有感染性的形态是{{原体（EB）}}；无感染性、具繁殖能力的是{{网状体（RB）}}。"}, {"id": "m-c-40", "type": "cloze", "title": "幽门螺杆菌特征酶", "body": "幽门螺杆菌（Hp）富含{{尿素酶}}，是慢性胃炎、消化性溃疡及胃癌的重要病原体。"}, {"id": "m-c-41", "type": "cloze", "title": "病毒包膜鉴别试验", "body": "判断病毒有无包膜常用{{乙醚灭活试验}}（有包膜病毒对脂溶剂敏感，无包膜病毒耐乙醚）。"}]}, {"id": "cloze-4-4", "title": "4.4 专项补充填空", "items": [{"id": "m-c-42", "type": "cloze", "title": "PRR / PAMP / DAMP", "body": "固有免疫细胞通过{{PRR}}（模式识别受体）识别病原体表面的 {{PAMP}} 或受损细胞释放的 {{DAMP}}。"}, {"id": "m-c-43", "type": "cloze", "title": "厌氧菌内/外源感染", "body": "厌氧芽孢梭菌（如破伤风梭菌）多引起{{外源性}}感染；无芽孢厌氧菌（如脆弱拟杆菌）多引起{{内源性}}感染。"}, {"id": "m-c-44", "type": "cloze", "title": "结核分枝杆菌染色与培养", "body": "结核分枝杆菌细胞壁含大量{{分枝菌酸}}，齐-尼抗酸染色呈{{红色}}；常用{{罗氏培养基}}培养（3～4 周呈菜花状菌落）。"}, {"id": "m-c-45", "type": "cloze", "title": "结核预防与皮肤试验", "body": "预防结核病用{{卡介苗（BCG）}}；皮肤试验用 {{PPD}}（结核菌素）检测 {{IV 型}}超敏反应。"}, {"id": "m-c-46", "type": "cloze", "title": "我国分离沙眼衣原体学者", "body": "1955 年我国学者{{汤飞凡}}采用鸡胚卵黄囊接种法首次成功分离沙眼衣原体。"}, {"id": "m-c-47", "type": "cloze", "title": "湿热优于干热灭菌原因", "body": "同等温时下湿热灭菌更优：蛋白质易凝固变性、{{穿透力强}}、蒸汽有{{潜热}}存在。"}, {"id": "m-c-48", "type": "cloze", "title": "高压蒸汽灭菌器常用参数", "body": "下排气压力蒸汽灭菌器常用参数：压力 {{102.9 kPa}}、温度 {{121℃}}、时间 {{20 分钟}}（敷料 30 分钟）。"}, {"id": "m-c-49", "type": "cloze", "title": "紫外线最强杀菌波长", "body": "紫外线杀菌作用最强的波长为 {{265～266 nm}}，使相邻{{嘧啶}}形成二聚体以干扰核酸复制。"}, {"id": "m-c-50", "type": "cloze", "title": "滤过除菌孔径与乙醇浓度", "body": "液体除菌滤器常用孔径为 {{0.22～0.45 μm}}；乙醇消毒最适浓度为 {{70%～75%}}。"}, {"id": "m-c-51", "type": "cloze", "title": "HHV-4 / HHV-8 关联肿瘤", "body": "EB 病毒（HHV-4）与 Burkitt 淋巴瘤、{{鼻咽癌}}有关；HHV-8 与 {{Kaposi 肉瘤}}有关。"}, {"id": "m-c-52", "type": "cloze", "title": "麻疹青春期迟发并发症", "body": "儿童期感染麻疹病毒后，青春期发作的致死性迟发并发症为{{亚急性硬化性全脑炎（SSPE）}}。"}]}]}, {"id": "grp-essay", "type": "essay", "title": "重点问答题", "tag": "10分/题", "sections": [{"id": "essay-immuno", "title": "免疫学问答（4 道）", "items": [{"id": "m-e-01", "type": "essay", "title": "问答题 1：抗体的结构与生物学功能", "ref": "第 2 章 P22～27", "intro": "答题依次展开「四肽链基本结构 + 酶水解片段」与「四大生物学功能」。", "points": [{"h": "1. 四肽链“Y”形结构", "b": "两条相同的重链（H 链，50～75 kDa）和两条相同的轻链（L 链，约 25 kDa）经二硫键连接；按 H 链分 {{IgM、IgD、IgG、IgA、IgE}} 五类（μ、δ、γ、α、ε），按 L 链分 κ、λ 两型。"}, {"h": "2. V 区、C 区、铰链区与辅助成分", "b": "V 区位于 N 端，各含 3 个 {{CDR}}（构成抗原结合部位）；C 区决定 Ig 类与型及效应功能。铰链区富含{{脯氨酸}}（{{IgM、IgE 无铰链区}}）。辅助成分含 {{J 链}}（连接成多聚体）和{{分泌片 SP}}（保护 sIgA）。"}, {"h": "3. 酶水解片段", "b": "木瓜蛋白酶 → {{2 个单价 Fab 段 + 1 个 Fc 段}}；胃蛋白酶 → {{1 个双价 F(ab')₂ 段 + pFc' 小片段}}（精制抗毒素避免 Fc 副作用）。"}, {"h": "4. 功能 ① 特异性结合抗原", "b": "由 {{V 区/CDR}} 决定，中和毒素、阻断病原体入侵；膜型 Ig 作为 BCR 识别抗原。"}, {"h": "5. 功能 ② 激活补体", "b": "IgG1～3、IgM 激活经典途径（顺序：{{IgM > IgG3 > IgG1 > IgG2}}）；IgG4、IgA、IgE 聚合物激活旁路途径。"}, {"h": "6. 功能 ③ 结合 Fc 受体", "b": "包括{{调理作用}}（FcγR）、{{ADCC 效应}}（NK 细胞等 FcγR）、介导 {{I 型超敏反应}}（IgE 与 FcεRI）。"}, {"h": "7. 功能 ④ 穿过胎盘和黏膜", "b": "{{IgG}} 唯一能经 FcRn 通过胎盘；{{sIgA}} 转运至黏膜腔发挥局部黏膜免疫。"}]}, {"id": "m-e-02", "type": "essay", "title": "问答题 2：免疫应答概念、B 细胞体液免疫应答及一般规律", "ref": "第 7 章 P82、P93～96", "intro": "需写全概念、三个阶段、B 细胞双信号活化及初次/再次应答对比。", "points": [{"h": "1. 概念与三大阶段", "b": "识别和清除“非己”物质的过程，分固有与适应性免疫。过程分为：{{感应阶段}}、{{增殖分化阶段}}、{{效应阶段}}。"}, {"h": "2. B 细胞活化双信号（TD 抗原）", "b": "第一信号：BCR 识别天然表位经 Igα/Igβ 传入，并提呈 pMHC-II 给 Th；第二信号：活化 Th 表面 {{CD40L}} 结合 B 细胞 {{CD40}}；细胞因子：IL-2、IL-4、IL-5、IL-10、IL-21。"}, {"h": "3. 生发中心分化与转归", "b": "经历{{体细胞高频突变}}（亲和力成熟）及{{抗体类别转换}}（IgM→IgG/IgA/IgE），分化为浆细胞和记忆性 B 细胞（Bm）。"}, {"h": "4. 初次免疫应答特点", "b": "潜伏期长（{{2～3 周}}）、以 {{IgM}} 为主、总量少、亲和力低。"}, {"h": "5. 再次免疫应答特点", "b": "由记忆 B 细胞启动：迅速持久、强度高（高 {{10 倍以上}}）、以 {{IgG}} 为主、亲和力显著增高。"}]}, {"id": "m-e-03", "type": "essay", "title": "问答题 3：I 型超敏反应的特点", "ref": "第 8 章 P101～104", "intro": "教材归纳四点基本特点，拓展至六点并举临床疾病方可拿满 10 分。", "points": [{"h": "1. 发生迅速，消退也迅速", "b": "接触变应原后{{数秒钟内}}即发速发相反应（血管扩张、平滑肌收缩等），停止接触后消退较快。"}, {"h": "2. IgE 介导，多种介质参与", "b": "由 {{IgE}} Fc 段结合肥大细胞/嗜碱性粒细胞 {{FcεRI}} 致敏；再次接触脱颗粒释放组胺、白三烯（LT）、PGD2 等。"}, {"h": "3. 以生理功能紊乱为主", "b": "通常不引起严重的{{组织细胞破坏}}。"}, {"h": "4. 个体差异和遗传倾向明显", "b": "多见于{{特应性（atopy）}}素质个体（单亲约 30%，双亲达 50%）。"}, {"h": "5. 补体不参与 & 可血清被动转移", "b": "与 II/III 型不同，{{补体不参与}}；具致敏和激发两阶段，可经{{血清被动转移}}。"}, {"h": "6. 常见疾病举例", "b": "全身性过敏性休克（青霉素）、{{支气管哮喘}}、过敏性鼻炎、荨麻疹。"}]}, {"id": "m-e-04", "type": "essay", "title": "问答题 4：免疫预防与疫苗", "ref": "第 9 章 P122～123", "intro": "先用表格对比人工自动与人工被动免疫，再分类阐述传统与新型疫苗。", "points": [{"h": "1. 传统疫苗：灭活 / 减毒活 / 类毒素", "b": "灭活疫苗（安全易存、需多次接种）；减毒活疫苗（持久、可诱 {{sIgA}}，免疫缺陷者禁用）；类毒素（外毒素经 {{0.3%～0.4% 甲醛}}脱毒）。"}, {"h": "2. 新型疫苗分类", "b": "亚单位疫苗、{{结合疫苗}}（多糖+蛋白转 TD 抗原）、合成肽疫苗、重组抗原疫苗（重组乙肝）、重组载体疫苗、{{核酸疫苗（DNA/mRNA）}}及转基因植物疫苗。"}], "table": {"title": "人工自动免疫 vs 人工被动免疫（点击单元格揭晓）", "headers": ["比较项目", "人工自动免疫", "人工被动免疫"], "rows": [["接种物质", "抗原（疫苗、类毒素）", "抗体（抗毒素、丙球）、细胞因子"], ["接种次数", "1～3 次", "1 次"], ["生效时间", "慢（2～3 周）", "立即生效"], ["维持时间", "长（数月至数年）", "短（2～3 周）"], ["主要用途", "预防传染病", "治疗及紧急预防"]]}}]}, {"id": "essay-micro", "title": "微生物学问答（4 道）", "items": [{"id": "m-e-05", "type": "essay", "title": "问答题 5：细菌的生长繁殖规律——生长曲线", "ref": "第 10 章 P150～151", "intro": "以培养时间为横坐标、细菌数对数为纵坐标作图，分为四个连续阶段。", "points": [{"h": "1. 迟缓期（lag phase）", "b": "约 {{1～5 小时}}，极少分裂、活菌数不增但{{体积增大}}；RNA、蛋白质、酶和 ATP 大量合成。"}, {"h": "2. 对数期（log phase）", "b": "几何级数增长；{{形态染色、生化反应、药敏试验}}最典型，发酵“种子”选用此期。"}, {"h": "3. 稳定期（stationary phase）", "b": "新生菌数 = 死亡菌数，活菌数达最高；开始{{形成芽孢}}及积累次级代谢产物（抗生素、外毒素）。"}, {"h": "4. 衰亡期（decline phase）", "b": "死亡速率超过繁殖速率，出现衰退型或菌体自溶，释放{{内毒素}}。"}, {"h": "5. 实践应用", "b": "工业发酵采用{{连续培养}}（恒浊法、恒化法），使细菌长期处于{{对数期}}。"}]}, {"id": "m-e-06", "type": "essay", "title": "问答题 6：细菌外毒素与内毒素的区别", "ref": "第 10 章 P159", "intro": "用对比表格从来源、部位、成分、热稳定性、毒性、免疫原性和举例七个维度作答。", "points": [{"h": "核心速记", "b": "外毒素：G⁺ 为主、{{蛋白质}}、不耐热、可成{{类毒素}}；内毒素：G⁻ 独有、{{脂多糖（脂质 A）}}、耐热、不能成类毒素。"}], "table": {"title": "细菌外毒素 vs 内毒素（点击单元格揭晓）", "headers": ["比较项目", "外毒素（Exotoxin）", "内毒素（Endotoxin）"], "rows": [["来源", "主要是 G⁺ 菌，少数 G⁻ 菌", "G⁻ 菌"], ["存在部位", "活菌合成后分泌到细胞外", "细胞壁外膜 LPS，死亡裂解后释放"], ["化学成分", "蛋白质（多由 A、B 亚单位组成）", "脂多糖（LPS），毒性中心为脂质 A"], ["热稳定性", "不稳定，60～80℃ 30min 破坏", "较稳定，160℃ 2～4h 才破坏"], ["毒性作用", "极强，有高度组织器官选择性", "较弱，无选择性（发热、休克、DIC）"], ["免疫原性", "强，0.3%～0.4% 甲醛脱毒为类毒素", "弱，不能脱毒成为类毒素"], ["举例", "破伤风/肉毒/白喉毒素、霍乱肠毒素", "大肠/沙门/脑膜炎奈瑟菌 LPS"]]}}, {"id": "m-e-07", "type": "essay", "title": "问答题 7：HBV“两对半”及其临床意义", "ref": "第 17 章 P272～274", "intro": "掌握各单项标志物意义及 7 种经典组合的临床判读（尤其大三阳、小三阳和疫苗接种）。", "points": [{"h": "单项核心意义", "b": "{{HBsAg}}：感染主要标志；{{抗-HBs}}：保护性抗体；{{HBeAg}}：复制活跃与强传染性；{{抗-HBe}}：复制减弱；{{抗-HBc}}：非保护性抗体（IgM 提示复制期）。"}], "table": {"title": "HBV“两对半”常见检测组合（点击结果列自测）", "headers": ["模式（HBsAg / 抗-HBs / HBeAg / 抗-HBe / 抗-HBc）", "临床意义"], "rows": [["+  −  −  −  −", "HBV 感染早期或无症状携带者"], ["+  −  +  −  +", "“大三阳”：急/慢性乙肝，复制活跃，传染性强"], ["+  −  −  +  +", "“小三阳”：恢复趋向，或慢性复制减弱"], ["+  −  −  −  +", "急/慢性乙肝，或无症状携带者"], ["−  −  −  +  +", "乙型肝炎恢复期"], ["−  −  −  −  +", "既往感染"], ["−  +  −  −  −", "既往感染恢复，或接种过乙肝疫苗（有免疫力）"]]}}, {"id": "m-e-08", "type": "essay", "title": "问答题 8：HIV 的结构与防治原则", "ref": "第 17 章 P277～278", "intro": "按「结构特征 → 致病与传播 → 预防与抗病毒治疗」三段作答。", "points": [{"h": "1. 形态与结构（球形，100～120 nm）", "b": "包膜含 {{gp120}}（结合 CD4）和 {{gp41}}（膜融合）；基质蛋白 p17，衣壳蛋白 {{p24}}；核心含两条单正链 RNA 及三种酶（逆转录酶、整合酶、蛋白酶）；3 个结构基因（{{gag、env、pol}}）。"}, {"h": "2. 致病机制与传播途径", "b": "破坏 {{CD4⁺T 细胞}}致 CD4/CD8 倒置与严重免疫缺陷，并发机会感染和 Kaposi 肉瘤；经性、血液、母婴传播。"}, {"h": "3. 综合预防原则", "b": "尚无有效疫苗。暴露后预防（{{PEP}}）于 {{24 小时内}}联合 2 种以上药物阻断，高危人群行 PrEP。"}, {"h": "4. 抗病毒治疗（鸡尾酒疗法）", "b": "靶点为复制关键酶：核苷类逆转录酶抑制剂（AZT、拉米夫定）、非核苷类、蛋白酶抑制剂，多药联合（{{HAART}}）减少耐药。"}]}]}]}]}];
-const MEMO_STORAGE_KEY = 'micro_immuno_memo_v1';
+const MEMO_CATALOG = [{"id": "micro-immuno-memo", "title": "微生物与免疫学考前速记", "subtitle": "名解 · 填空 · 问答（选词检测 + 百词斩式循环巩固）", "groups": [{"id": "grp-term", "type": "term", "title": "名词解释", "tag": "3分/题", "sections": [{"id": "term-immuno", "title": "免疫学高频名解", "items": [{"id": "m-t-01", "type": "term", "section": "免疫学高频名解", "title": "抗原（Ag）", "parts": [{"label": "定义", "text": "能刺激机体产生[[适应性免疫应答]]，并能与免疫应答产物特异性结合的物质，同时具备[[免疫原性]]和[[免疫反应性]]。"}, {"label": "分类", "text": "分为[[完全抗原]]（二者兼备）和[[半抗原]]（只有免疫反应性，需结合[[载体蛋白]]才具免疫原性）。"}, {"label": "举例", "text": "<<细菌外毒素>>属于完全抗原；<<青霉烯酸>>属于半抗原。"}], "core": "必写「免疫原性 + 免疫反应性」，对比「完全抗原 vs 半抗原」。", "body": "抗原同时具备{{免疫原性}}和{{免疫反应性}}。按完整性分为{{完全抗原}}（如细菌外毒素）和{{半抗原}}（如青霉烯酸，需结合载体蛋白才具免疫原性）。", "unordered": [[0, 1]], "distractors": ["特异性", "免疫耐受性", "超抗原"], "mcq": {"q": "名词解释得分陷阱：青霉烯酸（半抗原）单独进入机体时有什么特性？", "opts": ["既有免疫原性又有免疫反应性", "只有免疫原性，无免疫反应性", "只有免疫反应性，无免疫原性", "二者皆无"], "ans": [2], "exp": "半抗原能与抗体结合（有免疫反应性），但单独不能诱导应答（无免疫原性），必须偶联载体蛋白。"}}, {"id": "m-t-02", "type": "term", "section": "免疫学高频名解", "title": "抗体（Ab）", "parts": [{"label": "定义", "text": "B 细胞分化为[[浆细胞]]后分泌的、能与相应抗原特异性结合的球蛋白（又称[[免疫球蛋白，Ig]]）。"}, {"label": "分类/机制", "text": "按[[重链恒定区]]分为 [[IgG、IgM、IgA、IgD、IgE]] 五类；具有中和毒素、激活补体、调理吞噬及 ADCC 等功能。"}, {"label": "举例", "text": "<<IgG>> 是唯一可通过胎盘的抗体；<<sIgA>> 参与黏膜局部免疫。"}], "core": "必须点明分泌细胞是「浆细胞」，并写出五类 Ig。", "body": "抗体由 B 细胞分化成的{{浆细胞}}分泌，又称{{免疫球蛋白（Ig）}}，按重链分为{{IgG}}、{{IgM}}、{{IgA}}、{{IgD}}、{{IgE}}五类。", "unordered": [[2, 3, 4, 5, 6]], "distractors": ["效应 T 细胞", "巨噬细胞", "补体"], "mcq": {"q": "以下关于抗体（Ig）的描述，哪项最符合名词解释采分标准？", "opts": ["由记忆 T 细胞直接分泌", "按轻链恒定区分为五类", "由浆细胞分泌，按重链分为 IgG/M/A/D/E", "IgM 是唯一可通过胎盘的抗体"], "ans": [2], "exp": "分泌者是浆细胞，按重链（不是轻链）分五类，唯一通过胎盘的是 IgG。"}}, {"id": "m-t-03", "type": "term", "section": "免疫学高频名解", "title": "抗原决定基（抗原表位）", "parts": [{"label": "定义", "text": "抗原分子中决定免疫应答[[特异性]]的[[最小结构与功能单位]]（通常由 5～15 个氨基酸或 5～7 个多糖残基组成）。"}, {"label": "分类", "text": "分为[[线性表位]]（多为 T 细胞表位，<<受 MHC 限制>>）和[[构象表位]]（多为 B 细胞表位，<<直接结合 BCR>>）。"}, {"label": "举例", "text": "<<A、B 型血红细胞抗原>>仅差一个单糖残基。"}], "core": "牢记对应：线性表位→T 细胞（受 MHC 限制）；构象表位→B 细胞（直接结合 BCR）。", "body": "抗原决定基是决定免疫应答{{特异性}}的最小结构与功能单位。分为{{线性表位}}（多为 T 细胞表位）和{{构象表位}}（多为 B 细胞表位，直接结合{{BCR}}）。", "unordered": [], "distractors": ["异物性", "TCR", "隐蔽表位"], "mcq": {"q": "下列关于「线性表位」与「构象表位」的对应关系，正确的是：", "opts": ["线性表位多为 B 细胞表位", "构象表位受 MHC 限制", "线性表位多为 T 细胞表位，构象表位多为 B 细胞表位", "构象表位必须经 APC 降解才能被识别"], "ans": [2], "exp": "T 细胞识别经加工后的线性短肽（受 MHC 限制）；B 细胞直接识别天然构象表位。"}}, {"id": "m-t-04", "type": "term", "section": "免疫学高频名解", "title": "超抗原（SAg）", "parts": [{"label": "定义", "text": "只需极低剂量即可[[非特异性激活]]大量（[[2%～20%]]）T/B 细胞克隆并引发强烈免疫应答的物质。"}, {"label": "机制", "text": "[[无需 APC 加工处理]]，可直接桥联 APC 的 [[MHC II 类分子]]与 T 细胞 [[TCR Vβ 链]]，<<不受 MHC 限制>>。"}, {"label": "举例", "text": "<<金黄色葡萄球菌肠毒素>>、<<表皮剥脱毒素>>。"}], "core": "抓 3 个核心：比例 2%～20%、无需加工、桥联 MHC II + TCR Vβ。", "body": "超抗原只需极低剂量即可非特异性激活{{2%～20%}}的 T/B 细胞。它{{无需 APC 加工}}，直接桥联{{MHC II 类分子}}与{{TCR Vβ 链}}。", "unordered": [], "distractors": ["0.01%", "需 APC 加工", "MHC I 类分子", "TCR α 链"], "mcq": {"q": "超抗原与普通 TD 抗原相比，最本质的机制差异是：", "opts": ["只能激活 CD8⁺T 细胞", "无需 APC 加工，直接桥联 MHC II 与 TCR Vβ 链", "必须经过蛋白酶体降解后提呈", "严格受自身 MHC 限制"], "ans": [1], "exp": "超抗原绕过加工处理，在分子外侧直接交联 MHC II 与 TCR Vβ，可激活高达 2%～20% 的 T 细胞。"}}, {"id": "m-t-05", "type": "term", "section": "免疫学高频名解", "title": "补体（C）", "parts": [{"label": "定义", "text": "存在于血清、组织液及细胞膜表面的蛋白反应系统，生理状态下多以[[无活性酶前体]]形式存在。"}, {"label": "机制", "text": "经[[经典、旁路和 MBL]] 三条途径激活，最终形成[[膜攻击复合物（MAC）]]裂解靶细胞，并介导调理吞噬与炎症反应。"}, {"label": "举例", "text": "<<C3a、C5a>> 为过敏毒素；<<MAC（C5b-9）>>可溶解革兰氏阴性菌。"}], "core": "核心：无活性酶前体、三条途径、终产物 MAC。", "body": "补体通过{{经典途径}}、{{旁路途径}}和{{MBL 途径}}三条途径激活，共同终产物为{{膜攻击复合物（MAC）}}，其中 C3a、C5a 是过敏毒素。", "unordered": [[0, 1, 2]], "distractors": ["替代补体", "IgM 五聚体", "穿孔素"], "mcq": {"q": "补体三条激活途径的共同末端效应产物是：", "opts": ["C3b", "C4b2b", "膜攻击复合物（C5b-9 / MAC）", "过敏毒素 C5a"], "ans": [2], "exp": "三条途径在 C3 转化酶前不同，但末端共同组装成 MAC（C5b-9）打孔裂解靶细胞。"}}, {"id": "m-t-06", "type": "term", "section": "免疫学高频名解", "title": "MHC 与 HLA", "parts": [{"label": "定义", "text": "MHC 是决定移植相容性、编码免疫应答分子的紧密连锁基因群；人类的 MHC 称为 [[HLA]]，具[[高度多态性]]。"}, {"label": "分类/功能", "text": "分为 I、II、III 类：[[I 类]]提呈<<内源性抗原>>给 [[CD8⁺T 细胞]]；[[II 类]]提呈<<外源性抗原>>给 [[CD4⁺T 细胞]]。"}, {"label": "临床意义", "text": "<<HLA 配型>>直接决定器官或骨髓移植的成败。"}], "core": "人类 MHC 叫 HLA；牢记 I→CD8 内源，II→CD4 外源。", "body": "人类的 MHC 称为{{HLA}}，具高度多态性。MHC I 类提呈{{内源性抗原}}给{{CD8⁺T 细胞}}；II 类提呈{{外源性抗原}}给{{CD4⁺T 细胞}}。", "unordered": [], "distractors": ["H-2", "NK 细胞", "B 细胞"], "mcq": {"q": "小鼠的 MHC 称为 H-2，人类的 MHC 及其与临床最直接相关的应用是：", "opts": ["HLA；决定血型输血", "HLA；器官与骨髓移植配型", "CDR；疫苗效价评价", "PBP；抗生素敏感试验"], "ans": [1], "exp": "人类 MHC 即 HLA（位于第 6 号染色体短臂），是移植排斥最核心的配型依据。"}}, {"id": "m-t-07", "type": "term", "section": "免疫学高频名解", "title": "自然杀伤细胞（NK 细胞）", "parts": [{"label": "定义", "text": "又称<<大颗粒淋巴细胞>>，是[[无需抗原致敏]]即可直接杀伤靶细胞的固有免疫细胞。"}, {"label": "机制", "text": "通过活化/抑制受体识别靶细胞是否缺失 [[MHC I 类分子]]，借助[[穿孔素/颗粒酶]]、Fas/FasL 及 [[ADCC]] 效应杀伤靶细胞。"}, {"label": "作用", "text": "在<<抗病毒早期>>和<<抗肿瘤免疫监视>>中起关键作用。"}], "core": "核心：无需致敏、识别缺失 MHC I、ADCC（CD16）。", "body": "NK 细胞是{{无需抗原致敏}}的固有免疫细胞，识别靶细胞是否缺失{{MHC I 类分子}}，通过穿孔素/颗粒酶、Fas/FasL 和{{ADCC}}杀伤靶细胞。", "unordered": [], "distractors": ["需抗原致敏", "MHC II 类分子", "吞噬溶酶体"], "mcq": {"q": "下列哪项是 NK 细胞区别于 CD8⁺CTL 的关键特征？", "opts": ["能分泌穿孔素和颗粒酶", "可杀伤病毒感染细胞", "无需抗原预先致敏，且杀伤不受 MHC 限制", "表面高表达 CD3 和 TCR"], "ans": [2], "exp": "CTL 需要致敏且受 MHC I 限制；NK 细胞属固有免疫，不表达 CD3/TCR，无需致敏即可杀伤。"}}, {"id": "m-t-08", "type": "term", "section": "免疫学高频名解", "title": "单核吞噬细胞系统（MPS）", "parts": [{"label": "定义", "text": "由骨髓髓样干细胞衍生的免疫细胞群，包括前单核细胞、外周血[[单核细胞]]及组织[[巨噬细胞（Mφ）]]。"}, {"label": "功能", "text": "主要功能为[[吞噬杀伤病原体]]、[[加工提呈抗原]]（专职 APC）及分泌细胞因子。"}, {"label": "举例", "text": "肝脏中称<<库普弗细胞>>，肺泡中称<<尘细胞>>，神经组织中称<<小胶质细胞>>。"}], "core": "必须会写 3 个组织名称：肝=库普弗、肺=尘细胞、脑=小胶质。", "body": "MPS 包括前单核细胞、单核细胞与组织巨噬细胞。在不同组织名称不同：肝脏称{{库普弗细胞}}，肺泡称{{尘细胞}}，神经组织称{{小胶质细胞}}。", "unordered": [], "distractors": ["朗格汉斯细胞", "肥大细胞", "浆细胞"], "mcq": {"q": "以下哪种细胞「不属于」单核吞噬细胞系统（MPS）？", "opts": ["肝库普弗细胞", "肺泡尘细胞", "神经小胶质细胞", "中性粒细胞"], "ans": [3], "exp": "中性粒细胞属于吞噬细胞但不属于单核吞噬细胞系统（MPS 只含单核-巨噬细胞谱系）。"}}, {"id": "m-t-09", "type": "term", "section": "免疫学高频名解", "title": "抗原提呈细胞（APC）", "parts": [{"label": "定义", "text": "能摄取、加工抗原，并以[[抗原肽-MHC 复合物]]形式提呈给 T 细胞以启动免疫应答的细胞。"}, {"label": "分类", "text": "分为[[专职 APC]]（[[DC、巨噬细胞、B 细胞]]，组成性表达 MHC II）和非专职 APC（如<<内皮细胞>>）。"}, {"label": "举例", "text": "[[DC]] 功能最强，是<<唯一能激活初始 T 细胞>>的 APC（如皮肤<<朗格汉斯细胞>>）。"}], "core": "专职 APC 三成员（DC/巨噬/B）+ 唯一能激活初始 T 细胞的是 DC。", "body": "专职 APC 包括{{树突状细胞（DC）}}、{{巨噬细胞}}和{{B 细胞}}，其中{{DC}}是唯一能激活初始 T 细胞的专职 APC（如皮肤朗格汉斯细胞）。", "unordered": [[0, 1, 2]], "distractors": ["NK 细胞", "内皮细胞", "中性粒细胞"], "mcq": {"q": "体内功能最强、唯一能激活初始 T 细胞的专职 APC 是：", "opts": ["巨噬细胞", "树突状细胞（DC）", "B 细胞", "血管内皮细胞"], "ans": [1], "exp": "DC 表达极高水平 MHC II 和共刺激分子，是唯一能启动初始 T 细胞应答的专职 APC。"}}, {"id": "m-t-10", "type": "term", "section": "免疫学高频名解", "title": "免疫耐受", "parts": [{"label": "定义", "text": "机体免疫系统接触某种抗原后表现出的[[特异性]]免疫[[无应答或低应答]]，但对其他抗原仍保持正常应答。"}, {"label": "分类/机制", "text": "分为先天自身耐受和后天获得性耐受，主要通过[[中枢克隆清除]]和[[外周抑制]]等机制形成。"}, {"label": "举例", "text": "<<Owen 观察到的异卵双胎小牛>>因胎盘血管融合，互不排斥对方血细胞。"}], "core": "关键词是「特异性」（区别于免疫抑制/免疫缺陷），记 Owen 双胎小牛。", "body": "免疫耐受是对某种抗原的{{特异性}}无应答或低应答（对其他抗原仍正常）。主要通过{{中枢克隆清除}}和{{外周抑制}}形成，经典例子是{{Owen}}异卵双胎小牛。", "unordered": [[1, 2]], "distractors": ["非特异性", "免疫缺陷", "体细胞突变"], "mcq": {"q": "免疫耐受与「免疫抑制 / 免疫缺陷」最本质的区别是：", "opts": ["免疫耐受是针对特定抗原的特异性无应答", "免疫耐受对所有抗原均无应答", "免疫耐受由药物直接引起", "免疫耐受永远无法打破"], "ans": [0], "exp": "免疫耐受具有高度抗原特异性，机体对其他无关抗原依然可以正常应答。"}}, {"id": "m-t-11", "type": "term", "section": "免疫学高频名解", "title": "超敏反应", "parts": [{"label": "定义", "text": "机体[[再次接触]]某些抗原后发生的、导致生理功能紊乱和/或组织细胞损伤的[[病理性适应性免疫应答]]。"}, {"label": "四型分类", "text": "[[I 型]]（速发型，IgE）、[[II 型]]（细胞毒型，IgG/IgM）、[[III 型]]（免疫复合物型）、[[IV 型]]（迟发型，T 细胞）。"}, {"label": "举例", "text": "I 型<<青霉素休克>>；II 型<<输血反应>>；III 型<<血清病/肾炎>>；IV 型<<接触性皮炎/结核菌素试验>>。"}], "core": "四型别名 + 介导成分 + 代表疾病要成组死背！", "body": "超敏反应分为：I 型（{{速发型}}，{{IgE}}介导）、II 型（{{细胞毒型}}，IgG/IgM 介导）、III 型（{{免疫复合物型}}）和 IV 型（{{迟发型}}，{{T 细胞}}介导）。", "unordered": [], "distractors": ["补体单独介导", "IgD", "NK 细胞"], "mcq": {"q": "以下超敏反应分型与代表疾病的配对，错误的是：", "opts": ["I 型 — 青霉素过敏性休克", "II 型 — 新生儿溶血症/输血反应", "III 型 — 血清病/类风湿性关节炎", "IV 型 — 支气管哮喘"], "ans": [3], "exp": "支气管哮喘属 I 型（速发型，IgE 介导）；IV 型代表是接触性皮炎、结核菌素试验。"}}]}, {"id": "term-micro", "title": "微生物学高频名解", "items": [{"id": "m-t-12", "type": "term", "section": "微生物学高频名解", "title": "真菌", "parts": [{"label": "定义", "text": "一类有核膜、核仁及完整细胞器，细胞壁含[[几丁质或纤维素]]（<<无肽聚糖>>）、不含叶绿素的[[真核细胞型]]微生物。"}, {"label": "分类", "text": "分为[[单细胞真菌]]（<<酵母菌>>，出芽繁殖）和[[多细胞真菌]]（<<霉菌>>，由菌丝和孢子组成）。"}, {"label": "举例", "text": "致病：<<白假丝酵母菌、新生隐球菌>>；制药：<<产黄青霉>>。"}], "core": "三大否定/肯定：真核、有细胞壁（几丁质，无肽聚糖）、无叶绿素。", "body": "真菌属于{{真核细胞型}}微生物，细胞壁含{{几丁质}}或{{纤维素}}（无肽聚糖）。分为{{单细胞真菌}}（酵母菌）和{{多细胞真菌}}（霉菌）。", "unordered": [[1, 2], [3, 4]], "distractors": ["原核细胞型", "肽聚糖", "磷壁酸"], "mcq": {"q": "真菌与细菌在细胞壁成分上最根本的区别是：", "opts": ["真菌无细胞壁", "真菌细胞壁含几丁质/纤维素，无肽聚糖", "细菌细胞壁含几丁质", "真菌含大量磷壁酸"], "ans": [1], "exp": "正因无肽聚糖，作用于肽聚糖的青霉素、溶菌酶对真菌无效。"}}, {"id": "m-t-13", "type": "term", "section": "微生物学高频名解", "title": "中介体", "parts": [{"label": "定义", "text": "又称间体，是由细菌[[细胞质膜]]向内褶皱形成的囊状结构，多见于[[革兰氏阳性（G⁺）菌]]及放线菌。"}, {"label": "机制/功能", "text": "富含[[呼吸酶]]，有“[[拟线粒体]]”之称，并与细菌 [[DNA 复制、分配及细胞分裂]]密切相关。"}, {"label": "举例", "text": "<<金黄色葡萄球菌>>、<<枯草芽孢杆菌>>。"}], "core": "来源是细胞质膜（不是细胞壁），别名“拟线粒体”。", "body": "中介体由细菌{{细胞质膜}}向内褶皱形成，多见于{{G⁺ 菌}}及放线菌，富含呼吸酶，有“{{拟线粒体}}”之称，参与 DNA 复制与细胞分裂。", "unordered": [], "distractors": ["细胞壁", "G⁻ 菌", "核糖体"], "mcq": {"q": "被称为细菌“拟线粒体”的中介体，其来源与主要功能是：", "opts": ["细胞壁内折；抗吞噬", "细胞质膜内折；呼吸供能与协助 DNA 分裂", "核膜突出；储藏营养", "荚膜延伸；黏附宿主"], "ans": [1], "exp": "原核细菌无线粒体，中介体由细胞质膜内折形成，承担部分呼吸产能及染色体分配功能。"}}, {"id": "m-t-14", "type": "term", "section": "微生物学高频名解", "title": "芽孢", "parts": [{"label": "定义", "text": "某些革兰氏阳性菌在不利环境下，胞浆脱水浓缩形成的多层膜包裹的[[休眠小体]]（<<非繁殖方式>>）。"}, {"label": "机制/特征", "text": "因[[含水量极低]]且富含[[吡啶二羧酸钙（DPA-Ca）]]，对热、干燥和化学消毒剂抵抗力极强。"}, {"label": "医学意义与举例", "text": "如<<炭疽芽孢杆菌、破伤风梭菌>>；医学上常以[[杀死芽孢]]作为<<灭菌彻底的指标>>。"}], "core": "牢记 3 点：非繁殖方式、富含 DPA-Ca、杀死芽孢=灭菌彻底指标。", "body": "芽孢是某些 G⁺ 菌形成的{{休眠小体}}（非繁殖方式），因含水量极低且富含{{吡啶二羧酸钙（DPA-Ca）}}而抵抗力极强；医学上以{{杀死芽孢}}作为灭菌彻底指标。", "unordered": [], "distractors": ["繁殖小体", "脂多糖", "磷壁酸"], "mcq": {"q": "关于芽孢的叙述，最容易写错的是哪一项？", "opts": ["一个细菌通常只形成一个芽孢", "富含吡啶二羧酸钙（DPA-Ca）", "芽孢是细菌在恶劣环境下的主要繁殖方式", "医学上常以杀灭芽孢作为灭菌彻底标准"], "ans": [2], "exp": "1 个繁殖体 → 1 个芽孢 → 1 个繁殖体，数量不增加，因此不是繁殖方式！"}}, {"id": "m-t-15", "type": "term", "section": "微生物学高频名解", "title": "质粒", "parts": [{"label": "定义", "text": "细菌[[染色体以外]]的遗传物质，为[[闭合环状双链 DNA]]，可[[自主复制]]，<<非细菌生存所必需>>。"}, {"label": "分类", "text": "[[F 质粒]]（性菌毛）、[[R 质粒]]（耐药）、[[Col 质粒]]（大肠菌素）及降解/代谢质粒。"}, {"label": "应用", "text": "基因工程中常用作<<载体>>（如<<金葡菌青霉素酶质粒>>）。"}], "core": "记「非生存必需」+「F/R/Col 三大对应」。", "body": "质粒是细菌{{染色体以外}}的闭合环状双链 DNA，可{{自主复制}}，非生存必需。F 质粒编码{{性菌毛}}，R 质粒传递{{耐药性}}，Col 质粒编码{{大肠菌素}}。", "unordered": [], "distractors": ["染色体内部", "生存必需", "普通菌毛", "芽孢"], "mcq": {"q": "下列哪项关于质粒的描述是错误的？", "opts": ["是染色体外的闭合环状双链 DNA", "丢失质粒后细菌一般仍可存活", "是细菌维持生命活动必需的遗传物质", "R 质粒可通过接合在细菌间传播耐药性"], "ans": [2], "exp": "质粒非细菌生存必需，但可赋予耐药、致育、产毒素等附加性状。"}}, {"id": "m-t-16", "type": "term", "section": "微生物学高频名解", "title": "转化", "parts": [{"label": "定义", "text": "处于[[感受态]]的受体菌直接摄取环境中供体菌[[游离 DNA 片段]]并重组，获得新遗传性状的过程。"}, {"label": "机制要点", "text": "<<无需噬菌体介导>>，也<<无需供受体菌直接接触>>。"}, {"label": "举例", "text": "<<格里菲斯肺炎链球菌试验>>中 R 型无毒菌转化为致病 S 型菌。"}], "core": "抓关键：感受态、直接摄取游离 DNA、格里菲斯实验。", "body": "转化是处于{{感受态}}的受体菌直接摄取环境中{{游离 DNA 片段}}并重组获得新性状的过程，典型例子是{{格里菲斯}}肺炎链球菌试验。", "unordered": [], "distractors": ["噬菌体介导", "性菌毛连接", "巴斯德"], "mcq": {"q": "比较转化、转导、接合，哪一种方式是受体菌直接摄取「游离 DNA」？", "opts": ["接合", "转导", "转化", "溶原性转换"], "ans": [2], "exp": "转化=游离 DNA；转导=噬菌体搬运供体 DNA；接合=性菌毛；溶原性转换=前噬菌体整合。"}}, {"id": "m-t-17", "type": "term", "section": "微生物学高频名解", "title": "转导", "parts": [{"label": "定义", "text": "以[[噬菌体]]为媒介，将供体菌 DNA 转移至受体菌并发生重组的过程。"}, {"label": "分类", "text": "分为[[普遍转导]]（转移<<任意基因>>）和[[局限转导]]（温和噬菌体错误切离，仅转移<<特定基因>>）。"}, {"label": "举例", "text": "<<λ 噬菌体转导大肠杆菌 gal 基因>>（局限转导）。"}], "core": "媒介是「噬菌体」，对比「普遍（任意基因） vs 局限（特定基因）」。", "body": "转导是以{{噬菌体}}为媒介转移供体菌 DNA 的过程。分为{{普遍转导}}（转移任意基因）和{{局限转导}}（仅转移{{特定基因}}，如 λ 噬菌体转导 gal 基因）。", "unordered": [], "distractors": ["性菌毛", "质粒", "转化"], "mcq": {"q": "温和噬菌体错误切离导致只转移特定基因（如大肠杆菌 gal 基因），称为：", "opts": ["普遍转导", "局限转导", "转化", "接合"], "ans": [1], "exp": "局限转导=温和噬菌体切离出错，只能带上附着位点邻近的特定基因。"}}, {"id": "m-t-18", "type": "term", "section": "微生物学高频名解", "title": "消毒", "parts": [{"label": "定义", "text": "用物理或化学方法杀灭传播媒介上的[[病原微生物]]，使其无害化。"}, {"label": "关键界定", "text": "消毒<<不一定能杀死细菌芽孢>>和非病原微生物。"}, {"label": "举例", "text": "<<75% 乙醇>>消毒皮肤、<<巴氏消毒法>>。"}], "core": "和「灭菌」成对必考：消毒只针对病原微生物，芽孢不一定死。", "body": "消毒是杀灭传播媒介上的{{病原微生物}}使其无害化，但{{芽孢}}不一定被杀死（如{{75% 乙醇}}消毒皮肤、巴氏消毒法）。", "unordered": [], "distractors": ["一切微生物", "无菌状态", "95% 乙醇"], "mcq": {"q": "「消毒」与「灭菌」最核心的区别在于是否必须杀灭：", "opts": ["细菌繁殖体", "病毒", "细菌芽孢", "真菌孢子"], "ans": [2], "exp": "消毒不一定杀芽孢；灭菌必须杀灭包括芽孢在内的一切微生物。"}}, {"id": "m-t-19", "type": "term", "section": "微生物学高频名解", "title": "灭菌", "parts": [{"label": "定义", "text": "杀灭物体上[[包括芽孢在内的一切微生物]]，使之达到[[无菌状态]]。"}, {"label": "特点", "text": "是最彻底的控制标准，常以[[杀灭芽孢]]作为判断依据。"}, {"label": "举例", "text": "<<121℃ 高压蒸汽灭菌法>>处理手术器械、<<⁶⁰Co 辐射灭菌>>。"}], "core": "核心词：包括芽孢在内的一切微生物 + 无菌状态。", "body": "灭菌是杀灭物体上包括{{芽孢}}在内的一切微生物，使之达到{{无菌状态}}（如{{121℃}}高压蒸汽灭菌法、⁶⁰Co 辐射灭菌）。", "unordered": [], "distractors": ["病原微生物", "100℃", "75% 乙醇"], "mcq": {"q": "下列哪种方法能真正达到「灭菌」标准（可杀灭芽孢）？", "opts": ["煮沸 100℃ 5～10 分钟", "巴氏消毒法", "高压蒸汽灭菌法（121℃ 20～30 分钟）", "75% 乙醇擦拭"], "ans": [2], "exp": "高压蒸汽灭菌是最有效、应用最广的灭菌方法，可杀灭包括芽孢在内的一切微生物。"}}, {"id": "m-t-20", "type": "term", "section": "微生物学高频名解", "title": "杀细胞效应", "parts": [{"label": "定义", "text": "病毒在宿主细胞内复制后短时间内大量释放子代病毒，导致宿主细胞[[裂解死亡]]的现象。"}, {"label": "机制", "text": "病毒[[阻断宿主细胞核酸与蛋白质合成]]，最终破坏细胞膜引起裂解。"}, {"label": "举例", "text": "主要见于[[无包膜病毒]]，如<<脊髓灰质炎病毒、腺病毒>>。"}], "core": "主要见于「无包膜病毒」（有包膜病毒常通过出芽释放，形成稳定状态感染）。", "body": "杀细胞效应指病毒阻断宿主核酸与蛋白合成并导致细胞{{裂解死亡}}，主要见于{{无包膜病毒}}（如脊髓灰质炎病毒、腺病毒）。", "unordered": [], "distractors": ["细胞融合", "有包膜病毒", "逆转录病毒"], "mcq": {"q": "病毒引起「杀细胞效应」主要见于哪一类病毒？", "opts": ["无包膜病毒（如脊灰、腺病毒）", "所有带包膜病毒", "仅噬菌体", "仅朊粒"], "ans": [0], "exp": "无包膜病毒多通过裂解细胞释放子代，造成急性杀细胞性感染。"}}, {"id": "m-t-21", "type": "term", "section": "微生物学高频名解", "title": "HIV 与 AIDS", "parts": [{"label": "定义", "text": "HIV 是引起获得性免疫缺陷综合征（AIDS）的[[逆转录病毒]]。"}, {"label": "致病机制", "text": "通过包膜 [[gp120]] 特异性结合并破坏 [[CD4⁺T 淋巴细胞]]，造成机体严重免疫缺陷。"}, {"label": "传播与并发症", "text": "主要经[[性、血液和母婴]]传播，常并发条件致病菌感染或 <<Kaposi 肉瘤>>。"}], "core": "三大锚点：逆转录病毒、gp120 结合 CD4⁺T、并发 Kaposi 肉瘤。", "body": "HIV 是引起艾滋病的{{逆转录病毒}}，通过包膜{{gp120}}结合并破坏{{CD4⁺T 淋巴细胞}}，主要经{{性}}、{{血液}}、{{母婴}}传播，常并发 Kaposi 肉瘤。", "unordered": [[3, 4, 5]], "distractors": ["DNA 病毒", "gp41", "CD8⁺T 细胞", "粪-口"], "mcq": {"q": "HIV 包膜上直接负责结合宿主细胞 CD4 分子的刺突蛋白是：", "opts": ["gp41", "gp120", "p24", "p17"], "ans": [1], "exp": "gp120 负责吸附结合 CD4 分子；gp41 负责介导包膜与宿主细胞膜融合。"}}, {"id": "m-t-22", "type": "term", "section": "微生物学高频名解", "title": "水平传播", "parts": [{"label": "定义", "text": "病原体在人群[[不同个体之间]]的传播方式。"}, {"label": "常见途径", "text": "经[[呼吸道飞沫]]、[[消化道粪-口]]、破损皮肤黏膜或接触传播。"}, {"label": "举例", "text": "<<流感病毒>>（飞沫）、<<肠道病毒>>（粪-口）。"}], "core": "区分于垂直传播：水平=不同个体之间；垂直=亲代→子代。", "body": "水平传播是指病原体在人群{{不同个体间}}的传播，常见如经{{飞沫}}（流感病毒）、{{粪-口途径}}（肠道病毒）或破损皮肤黏膜传播。", "unordered": [[1, 2]], "distractors": ["亲代直接传给子代", "经胎盘", "经哺乳"], "mcq": {"q": "以下哪种途径属于「水平传播」而非「垂直传播」？", "opts": ["经胎盘传播", "经产道传播", "经哺乳传播", "经呼吸道飞沫传播"], "ans": [3], "exp": "胎盘、产道、哺乳均属亲代传给子代的垂直传播。"}}, {"id": "m-t-23", "type": "term", "section": "微生物学高频名解", "title": "垂直传播", "parts": [{"label": "定义", "text": "病原体由[[亲代直接传给子代]]的传播方式，易致胎儿畸形或流产。"}, {"label": "三大途径", "text": "经[[胎盘]]（宫内）、经[[产道]]（分娩时）、经[[哺乳]]（产后）。"}, {"label": "举例", "text": "<<风疹病毒、巨细胞病毒（CMV）、HIV、HBV>>。"}], "core": "牢记三大途径（胎盘/产道/哺乳）及典型代表病毒。", "body": "垂直传播是病原体经{{胎盘}}、{{产道}}或{{哺乳}}由亲代直接传给子代，典型代表有风疹病毒、巨细胞病毒、HIV 及{{HBV}}。", "unordered": [[0, 1, 2]], "distractors": ["飞沫", "粪-口", "HAV"], "mcq": {"q": "下列哪组病毒均为可通过「垂直传播」感染胎儿/新生儿的代表？", "opts": ["风疹病毒、巨细胞病毒、HBV、HIV", "流感病毒、甲肝病毒、鼻病毒", "脊灰病毒、腺病毒、轮状病毒", "以上都不对"], "ans": [0], "exp": "风疹、CMV、HBV、HIV 均可经胎盘/产道/哺乳造成垂直传播。"}}]}]}, {"id": "grp-cloze", "type": "cloze", "title": "核心填空", "tag": "1分/空", "sections": [{"id": "cloze-4-2-immuno", "title": "4.2 免疫学填空", "items": [{"id": "m-c-01", "type": "cloze", "section": "4.2 免疫学填空", "title": "微生物三大种类", "body": "按细胞结构与分化程度，微生物分为{{非细胞型}}微生物、{{原核细胞型}}微生物和{{真核细胞型}}微生物。", "unordered": [[0, 1, 2]], "distractors": ["单细胞型", "无核膜型", "多细胞型"], "tip": "非细胞型=病毒；原核=细菌/支原体/衣原体/立克次体/螺旋体/放线菌；真核=真菌。"}, {"id": "m-c-02", "type": "cloze", "section": "4.2 免疫学填空", "title": "免疫系统三大组成", "body": "免疫系统由{{免疫器官}}、{{免疫细胞}}和{{免疫分子}}三部分组成。", "unordered": [[0, 1, 2]], "distractors": ["免疫组织", "免疫屏障", "免疫效应"], "tip": "对应宏观→细胞→分子三个层级。"}, {"id": "m-c-03", "type": "cloze", "section": "4.2 免疫学填空", "title": "中枢免疫器官", "body": "人体的中枢免疫器官包括{{骨髓}}和{{胸腺}}。", "unordered": [[0, 1]], "distractors": ["脾脏", "淋巴结", "扁桃体", "黏膜免疫系统"], "tip": "记住：骨髓=B 细胞成熟，胸腺=T 细胞成熟；其余均为外周免疫器官。"}, {"id": "m-c-04", "type": "cloze", "section": "4.2 免疫学填空", "title": "外周免疫器官", "body": "人体的外周免疫器官包括{{淋巴结}}、{{脾脏}}和{{黏膜免疫系统}}。", "unordered": [[0, 1, 2]], "distractors": ["骨髓", "胸腺", "肝脏"], "tip": "脾脏是人体最大的外周免疫器官；外周=免疫细胞定居和发生应答的场所。"}, {"id": "m-c-05", "type": "cloze", "section": "4.2 免疫学填空", "title": "免疫系统三大功能", "body": "免疫系统的三大功能为{{免疫防御}}、{{免疫自稳}}和{{免疫监视}}；免疫的两大类型为{{固有免疫}}和{{适应性免疫}}。", "unordered": [[0, 1, 2], [3, 4]], "distractors": ["免疫记忆", "免疫耐受", "被动免疫"], "tip": "防御异常→感染/超敏；自稳失调→自身免疫病；监视低下→肿瘤。免疫记忆不是三大功能！"}, {"id": "m-c-06", "type": "cloze", "section": "4.2 免疫学填空", "title": "抗原的两个基本特性", "body": "完全抗原具备两个基本特性：{{免疫原性}}（刺激产生应答）和{{免疫反应性}}（与产物结合）。", "unordered": [[0, 1]], "distractors": ["异物性", "特异性", "耐受性"], "tip": "半抗原只具备免疫反应性，无免疫原性；完全抗原二者兼备。"}, {"id": "m-c-07", "type": "cloze", "section": "4.2 免疫学填空", "title": "抗原按与机体亲缘关系分类", "body": "抗原按与机体亲缘关系分为{{异种抗原}}、{{同种异型抗原}}、{{自身抗原}}和{{异嗜性抗原}}。", "unordered": [[0, 1, 2, 3]], "distractors": ["TD 抗原", "TI 抗原", "超抗原"], "tip": "按是否依赖 T 细胞分 TD/TI；按亲缘关系才是异种、同种异型、自身、异嗜性。"}, {"id": "m-c-08", "type": "cloze", "section": "4.2 免疫学填空", "title": "抗体的基本结构", "body": "抗体的基本结构包括{{重链}}、{{轻链}}、{{可变区}}、{{恒定区}}和{{铰链区}}。", "unordered": [[0, 1, 2, 3, 4]], "distractors": ["J 链", "分泌片", "跨膜区"], "tip": "J 链和分泌片属于“辅助成分”，不是所有 Ig 都有的基本结构（IgM/IgE 还无铰链区）。"}, {"id": "m-c-09", "type": "cloze", "section": "4.2 免疫学填空", "title": "五类抗体代表特征（严格对应）", "body": "血清含量最高且为再次应答主力军的是{{IgG}}；介导 I 型超敏反应的是{{IgE}}；参与黏膜局部免疫的是{{sIgA}}；最早合成且提示近期感染的是{{IgM}}。", "unordered": [], "distractors": ["IgD", "IgA"], "tip": "这四空一一对应，不能乱放：唯一过胎盘=IgG，过敏=IgE，黏膜=sIgA，最早最大=IgM。"}, {"id": "m-c-10", "type": "cloze", "section": "4.2 免疫学填空", "title": "人工制备抗体三代技术", "body": "人工制备抗体的三代技术依次为：{{多克隆抗体}}、{{单克隆抗体}}和{{基因工程抗体}}。", "unordered": [], "distractors": ["封闭抗体", "自身抗体", "双特异性抗体"], "tip": "按发展先后顺序：血清多抗 → 杂交瘤单抗 → 重组基因工程抗体。"}, {"id": "m-c-11", "type": "cloze", "section": "4.2 免疫学填空", "title": "补体激活途径与过敏毒素", "body": "补体激活的三条途径为{{经典途径}}、{{旁路途径}}和{{MBL 途径}}；具有过敏毒素作用的裂解碎片为{{C3a}}、{{C5a}}和{{C4a}}。", "unordered": [[0, 1, 2], [3, 4, 5]], "distractors": ["C3b", "C1q", "C5b-9"], "tip": "注意区分：a 碎片（C3a/C4a/C5a）=过敏毒素；C3b=调理吞噬；C5b-9=MAC 攻膜溶细胞。"}, {"id": "m-c-12", "type": "cloze", "section": "4.2 免疫学填空", "title": "MHC“1×8、2×4”规律（严格对应）", "body": "MHC I 类分子与{{CD8}}结合，提呈{{内源性抗原}}，轻链为{{β2 微球蛋白}}；MHC II 类分子与{{CD4}}结合，提呈{{外源性抗原}}。", "unordered": [], "distractors": ["CD3", "CD28", "α 链"], "tip": "口诀“1×8、2×4”：I 类×CD8=内源性，II 类×CD4=外源性，不能交叉填！"}, {"id": "m-c-13", "type": "cloze", "section": "4.2 免疫学填空", "title": "集落刺激因子中英文对应", "body": "粒细胞：{{G-CSF}}；巨噬细胞：{{M-CSF}}；粒细胞-巨噬细胞：{{GM-CSF}}；干细胞因子：{{SCF}}。", "unordered": [], "distractors": ["EPO", "TNF-α", "IL-3"], "tip": "记首字母：G=Granulocyte 粒，M=Macrophage 巨噬，GM=双系，S=Stem 干。"}, {"id": "m-c-14", "type": "cloze", "section": "4.2 免疫学填空", "title": "三种专职 APC", "body": "三种专职抗原提呈细胞（APC）为：{{树突状细胞（DC）}}、{{巨噬细胞（Mφ）}}和{{B 细胞}}。", "unordered": [[0, 1, 2]], "distractors": ["NK 细胞", "内皮细胞", "中性粒细胞"], "tip": "内皮细胞是非专职 APC；NK 和中性粒细胞都不是专职 APC；DC 提呈能力最强。"}, {"id": "m-c-15", "type": "cloze", "section": "4.2 免疫学填空", "title": "T 细胞活化双信号（严格对应）", "body": "T 细胞第一信号：{{TCR-CD3}}识别{{pMHC}}；第二信号：APC 表面{{B7}}结合 T 细胞表面{{CD28}}。", "unordered": [], "distractors": ["BCR", "CD40", "CD40L"], "tip": "不要与 B 细胞混淆：T 细胞是 TCR+pMHC 和 B7+CD28；B 细胞是 BCR 和 CD40+CD40L。"}, {"id": "m-c-16", "type": "cloze", "section": "4.2 免疫学填空", "title": "B 细胞活化双信号（严格对应）", "body": "B 细胞第一信号：{{BCR}}识别天然抗原；第二信号：活化 Th 表面{{CD40L}}结合 B 细胞表面{{CD40}}。", "unordered": [], "distractors": ["TCR-CD3", "B7", "CD28"], "tip": "CD40L（CD154）在活化的 Th 细胞上，CD40 在 B 细胞上。"}, {"id": "m-c-17", "type": "cloze", "section": "4.2 免疫学填空", "title": "Treg 表面标志与抑制因子", "body": "调节性 T 细胞（Treg）高表达{{CD25}}和{{Foxp3}}，分泌{{IL-10}}和{{TGF-β}}发挥免疫抑制作用。", "unordered": [[0, 1], [2, 3]], "distractors": ["IFN-γ", "IL-2", "CD8"], "tip": "标志记 CD4⁺CD25⁺Foxp3⁺；分泌的两大负性抑制因子是 IL-10 与 TGF-β（不是 IFN-γ）。"}]}, {"id": "cloze-4-2-micro", "title": "4.2 微生物学填空", "items": [{"id": "m-c-18", "type": "cloze", "section": "4.2 微生物学填空", "title": "细菌三种基本形态", "body": "细菌的三种基本形态是{{球菌}}、{{杆菌}}和{{螺形菌}}。", "unordered": [[0, 1, 2]], "distractors": ["支原体", "酵母菌", "菌丝体"], "tip": "螺形菌进一步包括弧菌、螺菌和螺杆菌。"}, {"id": "m-c-19", "type": "cloze", "section": "4.2 微生物学填空", "title": "细菌基因转移与重组四方式", "body": "细菌基因转移与重组方式包括{{转化}}、{{转导}}、{{接合}}和{{溶原性转换}}。", "unordered": [[0, 1, 2, 3]], "distractors": ["二分裂", "基因突变", "转座"], "tip": "转化=游离 DNA；转导=噬菌体搬运供体 DNA；接合=性菌毛；溶原性转换=前噬菌体整合。"}, {"id": "m-c-20", "type": "cloze", "section": "4.2 微生物学填空", "title": "三种常见质粒功能（严格对应）", "body": "编码性菌毛的是{{F 质粒}}；传递耐药性的是{{R 质粒}}；编码大肠菌素的是{{Col 质粒}}。", "unordered": [], "distractors": ["Ti 质粒", "Vi 质粒", "毒力质粒"], "tip": "F=Fertility 致育/性菌毛；R=Resistance 耐药；Col=Colicin 大肠菌素。"}, {"id": "m-c-21", "type": "cloze", "section": "4.2 微生物学填空", "title": "细菌毒力的构成", "body": "细菌毒力由{{侵袭力}}与{{毒素}}（分为{{外毒素}}和{{内毒素}}）构成。", "unordered": [[0, 1], [2, 3]], "distractors": ["芽孢", "质粒", "菌毛"], "tip": "侵袭力包括黏附、荚膜、侵袭性酶；毒素分外毒素（蛋白质）与内毒素（LPS）。"}, {"id": "m-c-22", "type": "cloze", "section": "4.2 微生物学填空", "title": "肠道杆菌与严格胞内寄生原核菌", "body": "常见肠道杆菌有{{埃希菌属}}、{{志贺菌属}}和{{沙门菌属}}；严格活细胞内寄生的原核微生物是{{立克次体}}和{{衣原体}}。", "unordered": [[0, 1, 2], [3, 4]], "distractors": ["支原体", "霍乱弧菌", "布鲁菌"], "tip": "支原体可在无生命培养基上生长！真正必须活细胞内寄生的原核菌是立克次体和衣原体。"}, {"id": "m-c-23", "type": "cloze", "section": "4.2 微生物学填空", "title": "放线菌土腥味物质", "body": "链霉菌等放线菌是产生抗生素的主要类群，其产生的土腥味物质叫{{geosmin（土臭素）}}。", "unordered": [], "distractors": ["外毒素", "溶菌酶", "色素"], "tip": "高频细节题：雨后泥土腥味就来自链霉菌的 geosmin。"}, {"id": "m-c-24", "type": "cloze", "section": "4.2 微生物学填空", "title": "药敏试验两大核心指标（严格对应）", "body": "药敏试验中，最小抑菌浓度简写为{{MIC}}；最小杀菌浓度简写为{{MBC}}。", "unordered": [], "distractors": ["MAC", "MHC", "LD50"], "tip": "I=Inhibitory 抑菌；B=Bactericidal 杀菌。别和补体 MAC 弄混！"}, {"id": "m-c-25", "type": "cloze", "section": "4.2 微生物学填空", "title": "病毒基本结构", "body": "病毒的核心（核酸）与衣壳（蛋白质）共同组成{{核衣壳}}；部分病毒最外层还有{{包膜}}。", "unordered": [], "distractors": ["细胞膜", "肽聚糖", "芽孢"], "tip": "所有病毒都有核衣壳；有包膜的病毒对乙醚等脂溶剂敏感。"}, {"id": "m-c-26", "type": "cloze", "section": "4.2 微生物学填空", "title": "三种亚病毒感染因子", "body": "亚病毒感染因子包括{{类病毒}}、{{拟病毒}}和{{朊粒}}。", "unordered": [[0, 1, 2]], "distractors": ["支原体", "噬菌体", "衣原体"], "tip": "类病毒/拟病毒只有 RNA 无蛋白；朊粒只有异常蛋白 PrPˢᶜ 无核酸。"}, {"id": "m-c-27", "type": "cloze", "section": "4.2 微生物学填空", "title": "病毒复制周期六步（严格排序）", "body": "病毒复制周期按先后顺序依次为：{{吸附}} → {{穿入}} → {{脱壳}} → {{生物合成}} → {{装配}} → {{释放}}。", "unordered": [], "distractors": ["二分裂", "出芽繁殖"], "tip": "顺序绝不能乱！核心是先脱壳暴露核酸，再生物合成，再装配释放。"}, {"id": "m-c-28", "type": "cloze", "section": "4.2 微生物学填空", "title": "病毒人工培养三大方法", "body": "病毒人工培养的三大方法为：{{动物接种}}、{{鸡胚培养}}和{{细胞培养}}。", "unordered": [[0, 1, 2]], "distractors": ["普通琼脂培养", "罗氏培养基", "血液增菌"], "tip": "病毒无细胞结构，不能在普通无生命培养基上生长，必须依赖活宿主/细胞。"}, {"id": "m-c-29", "type": "cloze", "section": "4.2 微生物学填空", "title": "流感病毒刺突与变异", "body": "流感病毒包膜上的两种刺突为{{血凝素（HA）}}和{{神经氨酸酶（NA）}}；变异方式为{{抗原性漂移}}和{{抗原性转换}}。", "unordered": [[0, 1], [2, 3]], "distractors": ["gp120", "gp41", "H-O 变异"], "tip": "小变异=抗原性漂移（局部流行）；大变异/重配=抗原性转换（世界大流行）。"}, {"id": "m-c-30", "type": "cloze", "section": "4.2 微生物学填空", "title": "脊灰疫苗 Salk 与 Sabin（严格对应）", "body": "脊髓灰质炎灭活疫苗为{{IPV}}（{{Salk}}株）；口服减毒活疫苗为{{OPV}}（{{Sabin}}株）。", "unordered": [], "distractors": ["BCG", "MMR"], "tip": "I=Inactivated 灭活=Salk（打针）；O=Oral 口服减毒=Sabin（吃糖丸）。"}, {"id": "m-c-31", "type": "cloze", "section": "4.2 微生物学填空", "title": "丁型肝炎病毒特点", "body": "丁型肝炎病毒（HDV）属于{{缺陷病毒}}，必须在{{HBV}}辅助下才能复制。", "unordered": [], "distractors": ["HAV", "HCV", "HEV"], "tip": "HDV 自身缺乏合成 HBsAg 包膜的能力，必须搭 HBV 的便车。"}, {"id": "m-c-32", "type": "cloze", "section": "4.2 微生物学填空", "title": "常见化脓性球菌 G⁺/G⁻ 分组", "body": "G⁺ 化脓性球菌：{{葡萄球菌}}、{{链球菌}}、{{肺炎链球菌}}；G⁻ 化脓性球菌：{{脑膜炎奈瑟菌}}、{{淋病奈瑟菌}}。", "unordered": [[0, 1, 2], [3, 4]], "distractors": ["大肠埃希菌", "破伤风梭菌"], "tip": "记住两家奈瑟菌是 G⁻ 双球菌，其余三种常见化脓性球菌均为 G⁺。"}, {"id": "m-c-33", "type": "cloze", "section": "4.2 微生物学填空", "title": "性传播病毒与血源性病毒", "body": "性传播病毒主要有{{HIV}}、{{HBV}}、{{HSV}}；血源性传播病毒主要有{{HBV}}、{{HCV}}、{{HDV}}、{{HIV}}。", "unordered": [[0, 1, 2], [3, 4, 5, 6]], "distractors": ["HAV", "HEV", "脊灰病毒"], "tip": "口诀：甲戊（HAV/HEV）走消化道粪-口；乙丙丁（HBV/HCV/HDV）+ HIV 走血液！"}]}, {"id": "cloze-4-3", "title": "4.3 高频补充填空", "items": [{"id": "m-c-34", "type": "cloze", "section": "4.3 高频补充填空", "title": "T 细胞与 NK 细胞标志", "body": "T 细胞共有特征性标志为{{CD3}}；NK 细胞表面标志为{{CD16}}和{{CD56}}。", "unordered": [[1, 2]], "distractors": ["CD19", "CD20", "CD34"], "tip": "CD16 是 FcγRIII，负责 NK 细胞介导的 ADCC 效应。"}, {"id": "m-c-35", "type": "cloze", "section": "4.3 高频补充填空", "title": "B 细胞共受体与 EB 病毒受体", "body": "B 细胞共受体由{{CD19}}、{{CD21}}、{{CD81}}组成，其中{{CD21}}也是{{EB 病毒}}的受体。", "unordered": [[0, 1, 2]], "distractors": ["CD3", "CD4", "HIV"], "tip": "CD21 既是补体 C3d 受体（CR2），也是 EB 病毒进入 B 细胞的门户。"}, {"id": "m-c-36", "type": "cloze", "section": "4.3 高频补充填空", "title": "造血干细胞标志", "body": "造血干细胞的典型表面标志为{{CD34}}和{{CD117}}。", "unordered": [[0, 1]], "distractors": ["CD3", "CD25", "CD56"], "tip": "CD34 是造血干细胞移植/分选最常用的标志。"}, {"id": "m-c-37", "type": "cloze", "section": "4.3 高频补充填空", "title": "关键细胞因子功能（严格对应）", "body": "T 细胞生长因子是{{IL-2}}；诱导 Th2 分化及 IgE 产生的是{{IL-4}}；诱导 Th1 分化的是{{IL-12}}和{{IFN-γ}}。", "unordered": [[2, 3]], "distractors": ["IL-10", "TGF-β", "IL-1"], "tip": "Th1 轴=IL-12/IFN-γ；Th2 轴=IL-4；抑制轴=IL-10/TGF-β；T 细胞扩增=IL-2。"}, {"id": "m-c-38", "type": "cloze", "section": "4.3 高频补充填空", "title": "促炎因子与 I/II 型干扰素", "body": "三大促炎因子：{{IL-1}}、{{IL-6}}、{{TNF-α}}；I 型干扰素：{{IFN-α}}、{{IFN-β}}；II 型干扰素：{{IFN-γ}}。", "unordered": [[0, 1, 2], [3, 4]], "distractors": ["IL-4", "IL-10", "CSF"], "tip": "I 型干扰素（α/β）重在抗病毒；II 型干扰素（γ）重在免疫调节/激活巨噬细胞。"}, {"id": "m-c-39", "type": "cloze", "section": "4.3 高频补充填空", "title": "细菌基本结构与特殊结构", "body": "细菌基本结构：{{细胞壁}}、{{细胞膜}}、{{细胞质}}、{{核质}}；特殊结构：{{荚膜}}、{{芽孢}}、{{鞭毛}}、{{菌毛}}。", "unordered": [[0, 1, 2, 3], [4, 5, 6, 7]], "distractors": ["质粒", "线粒体", "核膜"], "tip": "基本结构所有细菌共有；特殊结构仅部分细菌具备（抗吞噬/休眠/运动/黏附）。"}, {"id": "m-c-40", "type": "cloze", "section": "4.3 高频补充填空", "title": "G⁺ / G⁻ 细胞壁特有成分", "body": "G⁺ 菌细胞壁特有成分是{{磷壁酸}}；G⁻ 菌外膜脂多糖（LPS）的毒性活性中心是{{脂质 A}}。", "unordered": [], "distractors": ["肽聚糖", "核心多糖", "O 抗原"], "tip": "肽聚糖 G⁺/G⁻ 都有（只是厚薄不同）；O 抗原决定特异性，脂质 A 才是内毒素毒性中心！"}, {"id": "m-c-41", "type": "cloze", "section": "4.3 高频补充填空", "title": "溶菌酶与青霉素的作用靶点", "body": "溶菌酶切断肽聚糖的{{β-1,4 糖苷键}}；青霉素与{{PBP}}（青霉素结合蛋白）结合抑制肽聚糖交联。", "unordered": [], "distractors": ["二硫键", "脂质 A", "DNA 拓扑异构酶"], "tip": "两者都靶向细胞壁肽聚糖，所以对无细胞壁的支原体无效！"}, {"id": "m-c-42", "type": "cloze", "section": "4.3 高频补充填空", "title": "支原体菌落形态", "body": "支原体缺乏{{细胞壁}}，在固体培养基上形成典型的“{{油煎蛋}}”状菌落。", "unordered": [], "distractors": ["荚膜", "菜花状", "芽孢"], "tip": "细菌 L 型在高渗固体培养基上也呈油煎蛋状小菌落；菜花状是结核分枝杆菌。"}, {"id": "m-c-43", "type": "cloze", "section": "4.3 高频补充填空", "title": "衣原体发育周期两形态（严格对应）", "body": "衣原体有感染性的形态是{{原体（EB）}}；无感染性、具繁殖能力的是{{网状体（RB）}}。", "unordered": [], "distractors": ["芽孢", "滋养体", "包涵体"], "tip": "记“原感网繁”：原体 EB 在胞外传感染，网状体 RB 在胞内搞繁殖。"}, {"id": "m-c-44", "type": "cloze", "section": "4.3 高频补充填空", "title": "幽门螺杆菌特征酶", "body": "幽门螺杆菌（Hp）富含{{尿素酶}}，是慢性胃炎、消化性溃疡及胃癌的重要病原体。", "unordered": [], "distractors": ["血浆凝固酶", "过氧化氢酶", "神经氨酸酶"], "tip": "尿素酶分解尿素产氨中和胃酸，也是临床 ¹³C/¹⁴C 呼气试验的原理！"}, {"id": "m-c-45", "type": "cloze", "section": "4.3 高频补充填空", "title": "病毒包膜鉴别试验", "body": "判断病毒有无包膜常用{{乙醚灭活试验}}，有包膜病毒对脂溶剂{{敏感}}。", "unordered": [], "distractors": ["革兰染色", "抗酸染色", "耐受"], "tip": "包膜本质是脂质双分子层，会被乙醚溶解失活；无包膜病毒耐乙醚。"}]}, {"id": "cloze-4-4", "title": "4.4 专项补充填空", "items": [{"id": "m-c-46", "type": "cloze", "section": "4.4 专项补充填空", "title": "固有免疫三大构成", "body": "固有免疫系统由{{组织屏障}}、{{固有免疫细胞}}和{{固有免疫分子}}三部分构成。", "unordered": [[0, 1, 2]], "distractors": ["T 淋巴细胞", "记忆 B 细胞", "抗体"], "tip": "组织屏障含皮肤黏膜及血脑/胎盘屏障；固有分子含补体、细胞因子、CRP/MBL、溶菌酶。"}, {"id": "m-c-47", "type": "cloze", "section": "4.4 专项补充填空", "title": "PRR / PAMP / DAMP（严格对应）", "body": "固有免疫细胞通过{{PRR}}（模式识别受体）识别病原体表面的{{PAMP}}或受损细胞释放的{{DAMP}}。", "unordered": [], "distractors": ["TCR", "BCR", "MAC"], "tip": "P=Pathogen 病原相关；D=Damage 损伤相关；PRR 是细胞上的受体。"}, {"id": "m-c-48", "type": "cloze", "section": "4.4 专项补充填空", "title": "厌氧菌内/外源感染对应", "body": "{{厌氧芽孢梭菌}}多引起{{外源性}}感染；{{无芽孢厌氧菌}}多引起{{内源性}}感染。", "unordered": [], "distractors": ["机会致病菌", "医院感染"], "tip": "破伤风/肉毒/产气荚膜梭菌在土壤环境里（外源）；脆弱拟杆菌在肠道正常菌群里（内源）。"}, {"id": "m-c-49", "type": "cloze", "section": "4.4 专项补充填空", "title": "结核分枝杆菌染色与培养", "body": "结核分枝杆菌细胞壁含大量{{分枝菌酸}}，齐-尼抗酸染色呈{{红色}}；常用{{罗氏培养基}}培养（3～4 周呈菜花状）。", "unordered": [], "distractors": ["磷壁酸", "紫色", "血琼脂平板"], "tip": "抗酸阳性=红色；罗氏培养基生长缓慢（3～4 周）呈菜花状菌落。"}, {"id": "m-c-50", "type": "cloze", "section": "4.4 专项补充填空", "title": "结核预防与皮肤试验", "body": "预防结核病用{{卡介苗（BCG）}}；皮肤试验用{{PPD}}（结核菌素）检测{{IV 型}}超敏反应。", "unordered": [], "distractors": ["类毒素", "I 型", "II 型", "III 型"], "tip": "结核菌素试验是典型的迟发型（IV 型）超敏反应，由 T 细胞介导。"}, {"id": "m-c-51", "type": "cloze", "section": "4.4 专项补充填空", "title": "我国分离沙眼衣原体学者", "body": "1955 年我国学者{{汤飞凡}}采用{{鸡胚卵黄囊接种法}}首次成功分离沙眼衣原体。", "unordered": [], "distractors": ["格里菲斯", "细胞培养法", "动物接种法"], "tip": "必背中国医学史考点：汤飞凡 + 鸡胚卵黄囊。"}, {"id": "m-c-52", "type": "cloze", "section": "4.4 专项补充填空", "title": "湿热优于干热灭菌的三个原因", "body": "同等温时下湿热灭菌更优：蛋白质{{易凝固变性}}、{{穿透力强}}、蒸汽有{{潜热}}。", "unordered": [[0, 1, 2]], "distractors": ["产生游离基", "腐蚀性弱", "波长短"], "tip": "记住湿热三优势：易凝固变性、穿透力强、有潜热。"}, {"id": "m-c-53", "type": "cloze", "section": "4.4 专项补充填空", "title": "高压蒸汽灭菌器常用参数", "body": "下排气压力蒸汽灭菌器常用参数：压力{{102.9 kPa}}、温度{{121℃}}、时间{{20 分钟}}（敷料 30 分钟）。", "unordered": [], "distractors": ["160℃", "5 分钟", "75.0 kPa"], "tip": "160℃ 2～4h 是干热灭菌；100℃ 5～10min 是煮沸消毒（不能杀芽孢）。"}, {"id": "m-c-54", "type": "cloze", "section": "4.4 专项补充填空", "title": "紫外线杀菌波长与机制", "body": "紫外线杀菌作用最强的波长为{{265～266 nm}}，使相邻{{嘧啶}}形成二聚体以干扰核酸复制。", "unordered": [], "distractors": ["400～450 nm", "嘌呤", "核糖体"], "tip": "紫外线穿透力弱，仅用于物体表面和空气消毒。"}, {"id": "m-c-55", "type": "cloze", "section": "4.4 专项补充填空", "title": "滤过除菌孔径与乙醇浓度", "body": "液体除菌滤器常用孔径为{{0.22～0.45 μm}}；乙醇消毒最适浓度为{{70%～75%}}。", "unordered": [], "distractors": ["95%", "100%", "1～2 μm"], "tip": "病毒/支原体/衣原体/L 型可通过滤膜；乙醇浓度过高反使表面蛋白迅速凝固阻碍渗入。"}, {"id": "m-c-56", "type": "cloze", "section": "4.4 专项补充填空", "title": "病毒细胞培养三种细胞", "body": "病毒细胞培养的三种细胞类型为：{{原代细胞}}、{{二倍体细胞}}和{{传代细胞系}}。", "unordered": [[0, 1, 2]], "distractors": ["肿瘤细胞", "胚胎干细胞", "巨噬细胞"], "tip": "HeLa、Vero 细胞属于传代细胞系。"}, {"id": "m-c-57", "type": "cloze", "section": "4.4 专项补充填空", "title": "HHV-4 / HHV-8 关联肿瘤", "body": "EB 病毒（HHV-4）与{{Burkitt 淋巴瘤}}、{{鼻咽癌}}有关；HHV-8 与{{Kaposi 肉瘤}}有关。", "unordered": [[0, 1]], "distractors": ["肝癌", "宫颈癌", "胃癌"], "tip": "肝癌=HBV/HCV；宫颈癌=HPV；胃癌=Hp；鼻咽癌/Burkitt=EBV；Kaposi=HHV-8。"}, {"id": "m-c-58", "type": "cloze", "section": "4.4 专项补充填空", "title": "麻疹青春期迟发并发症", "body": "儿童期感染麻疹病毒后，青春期发作的致死性迟发并发症为{{亚急性硬化性全脑炎（SSPE）}}。", "unordered": [], "distractors": ["流脑", "乙脑", "肺结核"], "tip": "记住英文缩写 SSPE=亚急性硬化性全脑炎。"}]}]}, {"id": "grp-essay", "type": "essay", "title": "重点问答题", "tag": "10分/题", "sections": [{"id": "essay-immuno", "title": "免疫学问答（4 道）", "items": [{"id": "m-e-01", "type": "essay", "section": "免疫学问答（4 道）", "title": "问答题 1：抗体的结构与生物学功能", "ref": "第 2 章 P22～27", "core": "两大板块：「四肽链基本结构 + 辅助成分 + 酶水解」与「四大生物学功能（结合抗原、激活补体、结合 FcR、过胎盘/黏膜）」。", "points": [{"h": "1. 四肽链“Y”形基本结构", "b": "两条相同[[重链（H 链，50～75 kDa）]] + 两条相同[[轻链（L 链，约 25 kDa）]]由[[二硫键]]连接。按 H 链分 [[IgM/IgD/IgG/IgA/IgE]]（μ/δ/γ/α/ε）；按 L 链分 <<κ、λ>> 两型。"}, {"h": "2. V 区、C 区、铰链区与辅助成分", "b": "[[V 区]]位于 N 端，各含 3 个 [[CDR]]（构成抗原结合部位）；[[C 区]]决定类与型及效应功能。铰链区在 CH1 与 CH2 间，富含[[脯氨酸]]（<<IgM、IgE 无铰链区>>）。辅助成分含 [[J 链]]（连多聚体）与[[分泌片 SP]]（保护 sIgA）。"}, {"h": "3. 酶水解片段（高频对比）", "b": "[[木瓜蛋白酶]]（近 N 端）→ <<2 个单价 Fab 段 + 1 个 Fc 段>>；[[胃蛋白酶]]（近 C 端）→ <<1 个双价 F(ab')₂ 段 + pFc' 小片段>>（精制抗毒素避免 Fc 副作用）。"}, {"h": "4. 功能 ① 特异性结合抗原", "b": "由 [[V 区/CDR]] 决定，中和毒素、阻断病原体入侵；膜型 Ig 作为 <<BCR>> 识别抗原。"}, {"h": "5. 功能 ② 激活补体", "b": "IgG1～3、IgM 激活[[经典途径]]（顺序：<<IgM > IgG3 > IgG1 > IgG2>>）；IgG4、IgA、IgE 聚合物激活[[旁路途径]]。"}, {"h": "6. 功能 ③ 结合 Fc 受体", "b": "[[调理吞噬]]（FcγR）、[[ADCC 效应]]（NK 细胞等 FcγR）、介导 [[I 型超敏反应]]（IgE 与 FcεRI）。"}, {"h": "7. 功能 ④ 穿过胎盘和黏膜", "b": "<<IgG>> 唯一经 [[FcRn]] 过胎盘；<<sIgA>> 转运至黏膜腔发挥[[局部黏膜免疫]]。"}], "checks": [{"kind": "wb", "title": "核心结构 & 酶水解配对（注意顺序）", "body": "木瓜蛋白酶水解 IgG 产生{{2 个 Fab 段}}和{{1 个 Fc 段}}；胃蛋白酶水解产生{{1 个 F(ab')₂ 段}}和 pFc'。五类 Ig 中无铰链区的是{{IgM}}和{{IgE}}。", "unordered": [[3, 4]], "distractors": ["IgG", "IgA", "2 个 Fc 段"], "tip": "木瓜切 N 端留完整 Fc 和两个单价 Fab；胃蛋白切 C 端留双价 F(ab')₂；IgM 与 IgE 多一个 CH4 功能区而无铰链区。"}, {"kind": "wb", "title": "经典途径激活补体能力排序（严格按顺序）", "body": "激活补体经典途径能力由强到弱：{{IgM}} > {{IgG3}} > {{IgG1}} > {{IgG2}}。", "unordered": [], "distractors": ["IgG4", "IgA", "IgE"], "tip": "IgM 五聚体最强；IgG 亚类里记住“3 > 1 > 2”，IgG4 不走经典途径。"}]}, {"id": "m-e-02", "type": "essay", "section": "免疫学问答（4 道）", "title": "问答题 2：免疫应答概念、B 细胞体液免疫应答及一般规律", "ref": "第 7 章 P82、P93～96", "core": "必答「三大阶段」、「B 细胞双信号（BCR + CD40/CD40L）」、「生发中心亲和力成熟与类别转换」及「初次 vs 再次应答」。", "points": [{"h": "1. 概念与三大阶段", "b": "机体识别和清除“非己”物质的过程，分[[固有免疫]]与[[适应性免疫]]。过程分为：[[感应阶段]] → [[增殖分化阶段]] → [[效应阶段]]。"}, {"h": "2. B 细胞活化双信号（TD 抗原）", "b": "第一信号：[[BCR]] 直接识别天然抗原表位经 [[Igα/Igβ]] 传入，并提呈 pMHC-II 给 Th；第二信号：活化 Th 表面 [[CD40L（CD154）]] 结合 B 细胞 [[CD40]]；同时 Tfh 分泌 <<IL-2/4/5/10/21>>。"}, {"h": "3. 生发中心分化与转归", "b": "[[体细胞高频突变]]与阳性选择（<<亲和力成熟>>）+ [[抗体类别转换]]（IgM→IgG/IgA/IgE），最终分化为[[浆细胞]]和[[记忆性 B 细胞（Bm）]]。"}, {"h": "4. 初次应答特点", "b": "经历潜伏期（<<2～3 周>>）、对数期、平台期、下降期；[[潜伏期长]]、以 [[IgM]] 为主、总量少、[[亲和力低]]。"}, {"h": "5. 再次应答特点", "b": "由[[记忆 B 细胞]]启动：[[潜伏期明显缩短]]、平台期高 [[10 倍以上]]且维持久、以 [[IgG]] 为主、[[亲和力显著增高]]。"}], "checks": [{"kind": "wb", "title": "B 细胞双信号与生发中心关键机制", "body": "B 细胞活化的第一信号由{{BCR}}传入；第二信号由活化 Th 表面的{{CD40L}}结合 B 细胞{{CD40}}提供。生发中心内经{{体细胞高频突变}}实现亲和力成熟，并发生{{抗体类别转换}}。", "unordered": [], "distractors": ["TCR", "B7", "CD28", "基因重排"], "tip": "不要和 T 细胞双信号（B7-CD28）混淆；抗体多样性靠基因重排，亲和力成熟靠体细胞高频突变。"}, {"kind": "mcq", "title": "初次应答 vs 再次应答核心对比", "q": "再次免疫应答与初次应答相比，下列叙述错误的是：", "opts": ["潜伏期明显缩短", "抗体效价高出 10 倍以上且维持时间长", "抗体类别仍以 IgM 为主", "抗体亲和力显著高于初次应答"], "ans": [2], "exp": "初次以 IgM 为主，再次由记忆 B 细胞启动，类别转换为以 IgG 为主！"}]}, {"id": "m-e-03", "type": "essay", "section": "免疫学问答（4 道）", "title": "问答题 3：I 型超敏反应的特点", "ref": "第 8 章 P101～104", "core": "教材 4 大特点（快发快退、IgE+介质、生理功能紊乱、个体遗传差异）+ 机制拓展 2 点（补体不参与、可经血清被动转移）+ 代表疾病。", "points": [{"h": "1. 发生迅速，消退也迅速", "b": "接触变应原[[数秒内]]发速发相反应（血管扩张、平滑肌收缩等），停止接触后消退较快；<<4～6 小时>>可出现嗜酸性粒细胞浸润的迟发相。"}, {"h": "2. IgE 介导，多种介质参与", "b": "[[IgE]] Fc 段结合[[肥大细胞/嗜碱性粒细胞]] [[FcεRI]] 致敏；再次接触脱颗粒释放<<组胺、激肽原酶、白三烯（LT）、PGD2>> 等。"}, {"h": "3. 以生理功能紊乱为主", "b": "通常[[不引起严重的组织细胞破坏]]（反复迟发相炎症可致损伤）。"}, {"h": "4. 个体差异和遗传倾向明显", "b": "多见于[[特应性（atopy）]]素质个体（单亲约 <<30%>>，双亲达 <<50%>>）。"}, {"h": "5. 补体不参与 & 可血清被动转移", "b": "与 II/III 型不同，[[补体不参与]]；具有[[致敏与激发]]两阶段，因抗体介导[[可通过血清被动转移]]。"}, {"h": "6. 常见临床疾病", "b": "全身性<<过敏性休克（青霉素）>>、<<支气管哮喘>>、<<过敏性鼻炎>>、过敏性胃肠炎、<<荨麻疹>>。"}], "checks": [{"kind": "multi", "title": "I 型超敏反应特征辨析（多选）", "q": "以下哪些属于 I 型超敏反应的典型特点？", "opts": ["由 IgE 介导，肥大细胞/嗜碱性粒细胞脱颗粒", "需要补体系统深度参与", "通常以生理功能紊乱为主，无明显组织细胞破坏", "因由抗体介导，可通过血清被动转移", "主要由 T 细胞介导，不能血清转移"], "ans": [0, 2, 3], "exp": "记住两个易混点：I 型「补体不参与」；因由 IgE 抗体介导「可以血清被动转移」（不能转移的是 IV 型 T 细胞型）。"}, {"kind": "wb", "title": "靶细胞与受体关键词", "body": "I 型超敏反应由{{IgE}}与肥大细胞/嗜碱性粒细胞表面的高亲和力受体{{FcεRI}}结合致敏，脱颗粒释放{{组胺}}、白三烯等介质。", "unordered": [], "distractors": ["IgG", "FcγR", "C3b"], "tip": "IgE 对应 FcεRI（ε 链）；IgG 对应 FcγR（γ 链）。"}]}, {"id": "m-e-04", "type": "essay", "section": "免疫学问答（4 道）", "title": "问答题 4：免疫预防与疫苗", "ref": "第 9 章 P122～123", "core": "表格必背「人工自动 vs 人工被动」，疫苗必背「传统 3 类（灭活/减毒活/类毒素）+ 新型疫苗」。", "points": [{"h": "1. 传统疫苗三类", "b": "[[灭活疫苗]]（安全易存、需多次接种，如<<狂犬/乙脑>>）；[[减毒活疫苗]]（一次接种、持久、可诱 <<sIgA>>，免疫缺陷者禁用，如<<卡介苗/麻疹/脊灰>>）；[[类毒素]]（外毒素经 [[0.3%～0.4% 甲醛]]脱毒，如<<破伤风/白喉>>）。"}, {"h": "2. 新型疫苗分类", "b": "[[亚单位疫苗]]、[[结合疫苗]]（多糖+蛋白转 <<TD 抗原>>，提高婴幼儿免疫）、[[合成肽疫苗]]、[[重组抗原疫苗]]（<<重组乙肝>>）、重组载体疫苗、[[核酸疫苗（DNA/mRNA）]]、转基因植物疫苗。"}], "table": {"title": "人工自动免疫 vs 人工被动免疫（点击单元格揭晓）", "headers": ["比较项目", "人工自动免疫", "人工被动免疫"], "rows": [["接种物质", "[[抗原]]（疫苗、类毒素）", "[[抗体]]（抗毒素、丙球）、细胞因子"], ["接种次数", "[[1～3 次]]", "[[1 次]]"], ["生效时间", "[[慢（2～3 周）]]", "[[立即生效]]"], ["维持时间", "[[长]]（数月至数年）", "[[短]]（2～3 周）"], ["主要用途", "[[预防传染病]]", "[[治疗及紧急预防]]"]]}, "checks": [{"kind": "wb", "title": "人工自动 vs 人工被动免疫配对", "body": "人工自动免疫接种{{抗原}}，生效{{慢（2～3 周）}}，维持时间{{长}}；人工被动免疫接种{{抗体}}，生效{{立即}}，用于治疗及{{紧急预防}}。", "unordered": [], "distractors": ["抗生素", "短", "长期预防"], "tip": "主动=给抗原让身体自己造抗体（慢但久）；被动=直接输现成抗体（快但短）。"}, {"kind": "mcq", "title": "结合疫苗的设计原理", "q": "将细菌荚膜多糖（TI 抗原）化学连接白喉类毒素蛋白载体，做成「结合疫苗」的目的是：", "opts": ["降低生产成本", "将 TI 抗原转化为 TD 抗原，诱导 IgG 和免疫记忆", "避免接种后发烧", "让疫苗变成人工被动免疫"], "ans": [1], "exp": "婴幼儿对纯多糖 TI 抗原应答差，偶联蛋白载体转为 TD 抗原后可获 T 细胞协助产生 IgG 与记忆。"}]}]}, {"id": "essay-micro", "title": "微生物学问答（4 道）", "items": [{"id": "m-e-05", "type": "essay", "section": "微生物学问答（4 道）", "title": "问答题 5：细菌的生长繁殖规律——生长曲线", "ref": "第 10 章 P150～151", "core": "四期严格排序：迟缓期 → 对数期 → 稳定期 → 衰亡期；记住每期的「研究/生产用途」。", "points": [{"h": "1. 迟缓期（lag phase，适应期）", "b": "约 <<1～5 小时>>，极少分裂、活菌数不增但[[体积增大]]；RNA、蛋白质、核糖体、酶和 [[ATP 大量合成]]，为分裂做准备。"}, {"h": "2. 对数期（log phase，指数期）", "b": "[[最大生长速率]]几何级数增长，活菌数接近总菌数；[[形态染色、生化反应、药敏试验]]最典型，<<发酵“种子”>>选用此期。"}, {"h": "3. 稳定期（stationary phase，恒定期）", "b": "[[新生菌数 = 死亡菌数]]，活菌数达最高；开始贮存糖原/异染颗粒、[[形成芽孢]]及积累<<次级代谢产物（抗生素、外毒素）>>。"}, {"h": "4. 衰亡期（decline phase）", "b": "[[死亡速率超过繁殖速率]]，出现衰退型或[[菌体自溶]]，释放氨基酸、抗生素、酶和<<内毒素>>。"}, {"h": "5. 实践应用", "b": "工业发酵采用[[连续培养]]（<<恒浊法、恒化法>>），使细菌长期处于[[对数期]]，提高生产效率。"}], "checks": [{"kind": "wb", "title": "生长曲线四期严格排序", "body": "细菌典型生长曲线按时间先后分为：{{迟缓期}} → {{对数期}} → {{稳定期}} → {{衰亡期}}。", "unordered": [], "distractors": ["分裂期", "潜伏期"], "tip": "先后顺序绝不能乱；工业连续培养的目标是让菌长期停留在对数期。"}, {"kind": "wb", "title": "各期典型考点配对（严格对应）", "body": "观察形态染色与药敏试验选{{对数期}}；收获抗生素、外毒素或观察芽孢选{{稳定期}}；细胞体积增大但活菌不增在{{迟缓期}}；菌体自溶释放内毒素在{{衰亡期}}。", "unordered": [], "distractors": ["连续培养期", "静止期"], "tip": "记住：形态药敏=对数，芽孢产物=稳定，体积变大=迟缓，自溶内毒=衰亡。"}]}, {"id": "m-e-06", "type": "essay", "section": "微生物学问答（4 道）", "title": "问答题 6：细菌外毒素与内毒素的区别", "ref": "第 10 章 P159", "core": "对比 7 维度：来源、存在部位、化学成分、热稳定性、毒性、免疫原性（能否脱毒成类毒素）、举例。", "points": [{"h": "核心对比速记", "b": "<<外毒素>>：[[G⁺ 为主]]、活菌分泌、[[蛋白质]]、[[不耐热（60～80℃）]]、毒性极强且有选择性、[[可脱毒成类毒素]]。<<内毒素>>：[[G⁻ 独有]]、裂解后释放、[[LPS（脂质 A）]]、[[耐热（160℃）]]、毒性较弱无选择性、[[不能成类毒素]]。"}], "table": {"title": "细菌外毒素 vs 内毒素（点击单元格揭晓）", "headers": ["比较项目", "外毒素（Exotoxin）", "内毒素（Endotoxin）"], "rows": [["来源", "主要是 [[G⁺ 菌]]，少数 G⁻ 菌", "[[G⁻ 菌]]"], ["存在部位", "活菌合成后[[分泌到细胞外]]", "细胞壁外膜 LPS，[[死亡裂解后释放]]"], ["化学成分", "[[蛋白质]]（多由 A、B 亚单位组成）", "[[脂多糖（LPS）]]，毒性中心为[[脂质 A]]"], ["热稳定性", "[[不稳定]]，60～80℃ 30min 破坏", "[[较稳定]]，160℃ 2～4h 才破坏"], ["毒性作用", "[[极强]]，有高度组织器官[[选择性]]", "[[较弱]]，[[无选择性]]（<<发热、休克、DIC>>）"], ["免疫原性", "强，0.3%～0.4% 甲醛[[脱毒为类毒素]]", "弱，[[不能脱毒]]成为类毒素"], ["举例", "<<破伤风/肉毒/白喉毒素、霍乱肠毒素>>", "<<大肠/沙门/脑膜炎奈瑟菌 LPS>>"]]}, "checks": [{"kind": "wb", "title": "外毒素 vs 内毒素核心区别配对", "body": "外毒素化学成分是{{蛋白质}}，热稳定性{{不稳定}}，经甲醛处理{{可成类毒素}}；内毒素毒性中心是{{脂质 A}}，热稳定性{{耐热}}，{{不能成类毒素}}。", "unordered": [], "distractors": ["磷壁酸", "多糖", "高压蒸汽可破坏"], "tip": "高压蒸汽灭菌（121℃）不能破坏内毒素，需 160℃ 2～4 小时干热破坏！"}, {"kind": "mcq", "title": "高频临床陷阱题", "q": "以下关于内毒素的叙述，正确的是：", "opts": ["主要由 G⁺ 菌活菌分泌", "可用 0.3%～0.4% 甲醛脱毒制成类毒素", "对组织器官具有高度选择性", "不同 G⁻ 菌内毒素毒性效应大致相同，可致发热/休克/DIC"], "ans": [3], "exp": "A、B、C 全都是外毒素的特性！内毒素是 G⁻ 菌死亡裂解后释放的 LPS，毒性效应相似。"}]}, {"id": "m-e-07", "type": "essay", "section": "微生物学问答（4 道）", "title": "问答题 7：HBV“两对半”及其临床意义", "ref": "第 17 章 P272～274", "core": "牢记唯一保护性抗体=抗-HBs，复制活跃=HBeAg，大三阳（135+）、小三阳（145+）、打疫苗（仅2+）。", "points": [{"h": "五项标志物各自意义", "b": "[[HBsAg]]：感染主要标志；[[抗-HBs]]：<<保护性中和抗体>>；[[HBeAg]]：<<复制活跃与强传染性>>；[[抗-HBe]]：复制减弱、传染性降低；[[抗-HBc]]：非保护性抗体（<<IgM 提示复制期>>，IgG 持续久）。"}], "table": {"title": "HBV“两对半”常见检测组合（点击结果列自测）", "headers": ["模式（HBsAg / 抗-HBs / HBeAg / 抗-HBe / 抗-HBc）", "临床意义"], "rows": [["+  −  −  −  −", "HBV [[感染早期]]或无症状携带者"], ["+  −  +  −  +", "[[“大三阳”]]：急/慢性乙肝，<<复制活跃，传染性强>>"], ["+  −  −  +  +", "[[“小三阳”]]：恢复趋向，或慢性<<复制减弱>>"], ["+  −  −  −  +", "急/慢性乙肝，或无症状携带者"], ["−  −  −  +  +", "乙型肝炎[[恢复期]]"], ["−  −  −  −  +", "[[既往感染]]"], ["−  +  −  −  −", "既往感染恢复，或[[接种过乙肝疫苗]]（<<有免疫力>>）"]]}, "checks": [{"kind": "mcq", "title": "乙肝“两对半”判读实战①", "q": "某体检者检测结果为：HBsAg(−)、抗-HBs(+)、HBeAg(−)、抗-HBe(−)、抗-HBc(−)，最可能提示：", "opts": ["“大三阳”，传染性强", "“小三阳”，复制减弱", "既往感染恢复，或接种过乙肝疫苗具有免疫力", "HBV 感染早期"], "ans": [2], "exp": "只有第 2 项（抗-HBs，保护性中和抗体）阳性，是接种乙肝疫苗成功或恢复产生免疫力的标志。"}, {"kind": "wb", "title": "大三阳 / 小三阳关键指标配对", "body": "HBV 感染中唯一的保护性中和抗体是{{抗-HBs}}；提示病毒复制活跃与强传染性的是{{HBeAg}}；临床“大三阳”阳性项为 HBsAg、{{HBeAg}}、{{抗-HBc}}。", "unordered": [[2, 3]], "distractors": ["抗-HBe", "HBcAg"], "tip": "口诀：1-3-5 大三阳，1-4-5 小三阳，单 2 打疫苗，单 5 既往感染。"}]}, {"id": "m-e-08", "type": "essay", "section": "微生物学问答（4 道）", "title": "问答题 8：HIV 的结构与防治原则", "ref": "第 17 章 P277～278", "core": "包膜刺突（gp120 吸附 / gp41 融合）、衣壳 p24、三酶（逆转录/整合/蛋白）、三结构基因（gag/env/pol）、PEP 24h 内。", "points": [{"h": "1. 形态与结构（球形，100～120 nm）", "b": "包膜：[[gp120]]（<<结合 CD4>>，V3 区含中和表位）与 [[gp41]]（<<膜融合>>）；基质/内膜蛋白 [[p17]]；衣壳蛋白 [[p24]]；核心：[[两条相同单正链 RNA]]、p7 及三种酶（[[逆转录酶]] p66/51、[[整合酶]] p32、[[蛋白酶]] p11）。"}, {"h": "2. 基因组特点", "b": "全长约 9700 碱基，含 3 个结构基因（[[gag、env、pol]]）和 6 个调节基因（<<tat、nef、vif、rev、vpr、vpu>>）。"}, {"h": "3. 致病机制与传播", "b": "借助 [[gp120]] 破坏 [[CD4⁺T 细胞]]致 <<CD4/CD8 比例倒置>>与严重免疫缺陷，并发机会感染（<<肺孢子菌>>等）和 <<Kaposi 肉瘤>>；经[[性、血液、母婴]]传播。"}, {"h": "4. 防治原则", "b": "[[尚无有效疫苗]]。暴露后预防（[[PEP]]）于 [[24 小时内]]联合 2 种以上药物阻断，高危人群行 <<PrEP>>。抗病毒药物（[[HAART/鸡尾酒疗法]]）：核苷类/非核苷类逆转录酶抑制剂 + 蛋白酶抑制剂。"}], "checks": [{"kind": "wb", "title": "HIV 结构蛋白功能严格对应", "body": "HIV 结合宿主 CD4 的包膜刺突是{{gp120}}；介导包膜融合的是{{gp41}}；组成二十面体衣壳的是{{p24}}；基质/内膜蛋白是{{p17}}。", "unordered": [], "distractors": ["p7", "p11", "HA"], "tip": "gp120 抓门把手（CD4），gp41 开门融合；p24 是检测常用的衣壳抗原。"}, {"kind": "wb", "title": "HIV 核心三酶与结构基因", "body": "HIV 核心含病毒复制必需的三种酶：{{逆转录酶}}、{{整合酶}}和{{蛋白酶}}；3 个结构基因为{{gag}}、{{env}}、{{pol}}。", "unordered": [[0, 1, 2], [3, 4, 5]], "distractors": ["tat", "nef", "DNA 聚合酶"], "tip": "tat/nef/vif/rev/vpr/vpu 是 6 个调节基因，gag/env/pol 才是 3 个结构基因。"}]}]}]}]}];
+const MEMO_STORAGE_KEY = 'micro_immuno_memo_v2';
+const BATCH_SIZE = 3; // 每学习 3 张自动插入随堂测
 
 const MEMO_ITEMS = [];
 const MEMO_MAP = {};
@@ -2814,17 +3190,26 @@ const savedMemo = loadMemoState();
 const memoState = {
   progress: (savedMemo && savedMemo.progress) || {},
   order: (savedMemo && savedMemo.order) || 'order',
-  clozeMode: (savedMemo && typeof savedMemo.clozeMode === 'boolean') ? savedMemo.clozeMode : true,
+  runMode: (savedMemo && savedMemo.runMode) || 'cycle', // 'cycle' (学练循环) | 'quiz' (直测)
   scopeLabel: '名词解释',
   activeIds: MEMO_ITEMS.filter(x => x.type === 'term').map(x => x.id),
-  queue: [],
+  queue: [],       // array of task objects: { id, phase: 'learn'|'quiz', isRetry?, checkIdx?, variant? }
   pos: 0,
   history: [],
   histIdx: -1,
-  currentId: null,
+  currentTask: null,
+  // per-task transient UI state
   revealedTerm: false,
   allRevealed: false,
-  retryCounts: {}
+  clozeHide: false,
+  quizSpec: null,  // built quiz spec for current quiz task
+  quizSubmitted: false,
+  quizPassed: false,
+  wbPicks: [],     // wbPicks[slotIdx] = bankIdx | null
+  wbActiveSlot: 0,
+  optChosen: new Set(),
+  retryCounts: {}, // id -> retries inserted this round
+  roundStats: { learnCount: 0, quizRight: 0, quizWrong: 0, wrongIds: [] }
 };
 
 function saveMemoState() {
@@ -2832,101 +3217,269 @@ function saveMemoState() {
     localStorage.setItem(MEMO_STORAGE_KEY, JSON.stringify({
       progress: memoState.progress,
       order: memoState.order,
-      clozeMode: memoState.clozeMode
+      runMode: memoState.runMode
     }));
   } catch (e) {}
 }
 
 function getMemoProg(id) {
   if (!memoState.progress[id]) {
-    memoState.progress[id] = { status: 'new', weak: false, starred: false, seen: 0, againCount: 0 };
+    memoState.progress[id] = {
+      status: 'new',   // 'new' | 'weak' | 'fuzzy' | 'good'
+      weak: false,     // 待巩固标记（答错/点忘了自动置 true，手动移出才变 false）
+      starred: false,
+      seen: 0,
+      againCount: 0,
+      passCount: 0,
+      failCount: 0
+    };
   }
   return memoState.progress[id];
 }
 
+// 解析 {{答案}} 为 template fragments 与 answers 数组
+function parseTemplate(raw) {
+  const parts = [];
+  const answers = [];
+  raw.split(/(\{\{.*?\}\})/g).forEach(seg => {
+    if (seg.startsWith('{{') && seg.endsWith('}}')) {
+      parts.push({ slot: answers.length });
+      answers.push(seg.slice(2, -2));
+    } else if (seg) {
+      parts.push({ text: seg });
+    }
+  });
+  return { parts, answers };
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function renderHighlights(raw) {
+  const escaped = escHtml(raw);
+  return escaped
+    .replace(/\[\[(.*?)\]\]/g, '<mark class="hl-key">$1</mark>')
+    .replace(/&lt;&lt;(.*?)&gt;&gt;/g, '<mark class="hl-ex">$1</mark>');
+}
+
+// 构建百词斩式队列：
+// - cycle（学练循环）：每学 BATCH_SIZE 张卡片，立刻插入这批卡片的随堂检测（并穿插 1 张之前标记过忘了/模糊的旧题）
+// - quiz（直测）：直接按序/乱序生成全部测验题
 function buildMemoQueue() {
-  const valid = memoState.activeIds.filter(id => !!MEMO_MAP[id]);
-  memoState.queue = memoState.order === 'shuffle' ? shuffleArr(valid) : valid.slice();
+  const rawIds = memoState.activeIds.filter(id => !!MEMO_MAP[id]);
+  const ids = memoState.order === 'shuffle' ? shuffleArr(rawIds) : rawIds.slice();
+  const tasks = [];
+
+  if (memoState.runMode === 'quiz') {
+    ids.forEach(id => {
+      const it = MEMO_MAP[id];
+      if (it.type === 'essay' && Array.isArray(it.checks) && it.checks.length > 0) {
+        it.checks.forEach((_, ci) => tasks.push({ id, phase: 'quiz', checkIdx: ci }));
+      } else {
+        tasks.push({ id, phase: 'quiz', variant: it.type === 'term' ? (Math.random() < 0.5 ? 'wb' : 'mcq') : 'wb' });
+      }
+    });
+  } else {
+    const seenReviewPool = [];
+    for (let i = 0; i < ids.length; i += BATCH_SIZE) {
+      const batch = ids.slice(i, i + BATCH_SIZE);
+      // 1) 学习阶段
+      batch.forEach(id => tasks.push({ id, phase: 'learn' }));
+      // 2) 随堂检测阶段（打乱本批顺序，防止机械照位置点）
+      const quizBatch = shuffleArr(batch);
+      quizBatch.forEach(id => {
+        const it = MEMO_MAP[id];
+        if (it.type === 'essay' && Array.isArray(it.checks) && it.checks.length > 0) {
+          const ci = Math.floor(Math.random() * it.checks.length);
+          tasks.push({ id, phase: 'quiz', checkIdx: ci });
+        } else {
+          tasks.push({ id, phase: 'quiz', variant: it.type === 'term' ? (Math.random() < 0.5 ? 'wb' : 'mcq') : 'wb' });
+        }
+      });
+      // 3) 穿插 1 道此前批次中标为「忘了 / 模糊」的旧题再次抽查
+      if (seenReviewPool.length > 0) {
+        const weakPrev = seenReviewPool.filter(pid => {
+          const p = getMemoProg(pid);
+          return (p.weak || p.status === 'fuzzy') && !batch.includes(pid);
+        });
+        if (weakPrev.length > 0) {
+          const revId = weakPrev[Math.floor(Math.random() * weakPrev.length)];
+          const it = MEMO_MAP[revId];
+          tasks.push({
+            id: revId,
+            phase: 'quiz',
+            isReview: true,
+            variant: it.type === 'term' ? 'mcq' : 'wb',
+            checkIdx: it.type === 'essay' ? 0 : undefined
+          });
+        }
+      }
+      batch.forEach(id => { if (!seenReviewPool.includes(id)) seenReviewPool.push(id); });
+    }
+  }
+
+  memoState.queue = tasks;
   memoState.pos = 0;
   memoState.history = [];
   memoState.histIdx = -1;
   memoState.retryCounts = {};
+  memoState.roundStats = { learnCount: 0, quizRight: 0, quizWrong: 0, wrongIds: [] };
 }
 
-function startMemoScope(ids, label, jumpId = null) {
+function startMemoScope(ids, label, modeOverride = null, jumpId = null) {
   memoState.activeIds = ids.slice();
   memoState.scopeLabel = label;
+  if (modeOverride === 'cycle' || modeOverride === 'quiz') {
+    memoState.runMode = modeOverride;
+    saveMemoState();
+  }
+  memoInitialized = true; // 防止 switchView('memo') 里的 ensureMemoInit 重复建队列并跳过第 1 张学习卡
   buildMemoQueue();
   switchView('memo');
   if (jumpId && MEMO_MAP[jumpId]) {
-    const idx = memoState.queue.indexOf(jumpId);
-    if (idx !== -1) memoState.pos = idx + 1;
-    loadMemoCard(jumpId);
+    loadMemoTask({ id: jumpId, phase: memoState.runMode === 'quiz' ? 'quiz' : 'learn', variant: 'wb', checkIdx: 0 });
   } else {
-    loadMemoCard();
+    loadNextMemoTask();
   }
 }
 
-function parseMarkedText(raw, isCloze, revealedAll) {
-  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  return raw.split(/(\{\{.*?\}\})/g).map((part, idx) => {
-    if (part.startsWith('{{') && part.endsWith('}}')) {
-      const inner = esc(part.slice(2, -2));
-      if (isCloze) {
-        const cls = revealedAll ? 'cloze-blank revealed' : 'cloze-blank';
-        return `<span class="${cls}" data-blank="${idx}">${inner}</span>`;
-      }
-      return `<span class="memo-key">${inner}</span>`;
+// 构建当前 quiz 任务的完整结构（含打乱后的词库 bank 与无序组标记）
+function buildQuizSpec(task) {
+  const item = MEMO_MAP[task.id];
+  if (!item) return null;
+
+  if (item.type === 'essay') {
+    const checks = item.checks || [];
+    const ci = (typeof task.checkIdx === 'number' && checks[task.checkIdx]) ? task.checkIdx : 0;
+    const ck = checks[ci];
+    if (!ck) return null;
+    if (ck.kind === 'wb') {
+      const tpl = parseTemplate(ck.body);
+      const bankWords = shuffleArr(tpl.answers.concat(ck.distractors || []));
+      return {
+        kind: 'wb',
+        title: ck.title || item.title,
+        parts: tpl.parts,
+        answers: tpl.answers,
+        unordered: ck.unordered || [],
+        bank: bankWords,
+        tip: ck.tip || item.core || ''
+      };
     }
-    return esc(part);
-  }).join('');
+    return {
+      kind: ck.kind, // 'mcq' | 'multi'
+      title: ck.title || item.title,
+      q: ck.q,
+      opts: ck.opts,
+      ans: ck.ans,
+      exp: ck.exp || item.core || ''
+    };
+  }
+
+  if (item.type === 'term' && task.variant === 'mcq' && item.mcq) {
+    return {
+      kind: 'mcq',
+      title: `${item.title} · 概念辨析`,
+      q: item.mcq.q,
+      opts: item.mcq.opts,
+      ans: item.mcq.ans,
+      exp: item.mcq.exp || item.core || ''
+    };
+  }
+
+  // cloze or term word-bank
+  const tpl = parseTemplate(item.body);
+  const bankWords = shuffleArr(tpl.answers.concat(item.distractors || []));
+  return {
+    kind: 'wb',
+    title: item.type === 'term' ? `${item.title} · 选词填空` : item.title,
+    parts: tpl.parts,
+    answers: tpl.answers,
+    unordered: item.unordered || [],
+    bank: bankWords,
+    tip: item.tip || item.core || ''
+  };
 }
 
-function loadMemoCard(forceId = null, fromHistory = false) {
-  if (forceId !== null) {
-    if (!MEMO_MAP[forceId]) return;
-    memoState.currentId = forceId;
+function loadMemoTask(task, fromHistory = false) {
+  memoState.currentTask = task;
+  if (!fromHistory) {
     memoState.history = memoState.history.slice(0, memoState.histIdx + 1);
-    memoState.history.push(forceId);
-    memoState.histIdx = memoState.history.length - 1;
-  } else if (!fromHistory) {
-    if (memoState.pos >= memoState.queue.length) {
-      memoState.currentId = null;
-      renderMemoEmpty();
-      return;
-    }
-    const nextId = memoState.queue[memoState.pos++];
-    memoState.currentId = nextId;
-    memoState.history = memoState.history.slice(0, memoState.histIdx + 1);
-    memoState.history.push(nextId);
+    memoState.history.push(task);
     memoState.histIdx = memoState.history.length - 1;
   }
   memoState.revealedTerm = false;
   memoState.allRevealed = false;
+  memoState.clozeHide = false;
+  memoState.quizSubmitted = false;
+  memoState.quizPassed = false;
+  memoState.optChosen = new Set();
+
+  if (task.phase === 'quiz') {
+    memoState.quizSpec = buildQuizSpec(task);
+    if (memoState.quizSpec && memoState.quizSpec.kind === 'wb') {
+      memoState.wbPicks = memoState.quizSpec.answers.map(() => null);
+      memoState.wbActiveSlot = 0;
+    } else {
+      memoState.wbPicks = [];
+      memoState.wbActiveSlot = 0;
+    }
+  } else {
+    memoState.quizSpec = null;
+  }
+
   document.getElementById('memoCard').classList.remove('hidden');
   document.getElementById('memoEmptyState').classList.add('hidden');
   renderMemoCard();
   updateMemoProgress();
 }
 
+function loadNextMemoTask() {
+  if (memoState.pos >= memoState.queue.length) {
+    memoState.currentTask = null;
+    renderMemoEmpty();
+    return;
+  }
+  const task = memoState.queue[memoState.pos++];
+  loadMemoTask(task);
+}
+
 function renderMemoEmpty() {
   document.getElementById('memoCard').classList.add('hidden');
   document.getElementById('memoEmptyState').classList.remove('hidden');
   document.getElementById('btnMemoReveal').classList.add('hidden');
+  document.getElementById('btnMemoSubmit').classList.add('hidden');
+  document.getElementById('btnMemoNext').classList.add('hidden');
   document.getElementById('memoRateGroup').classList.add('hidden');
   document.getElementById('btnMemoPrev').disabled = memoState.histIdx <= 0;
 
-  const total = memoState.activeIds.length;
+  const rs = memoState.roundStats;
+  const totalQuiz = rs.quizRight + rs.quizWrong;
+  const acc = totalQuiz > 0 ? Math.round((rs.quizRight / totalQuiz) * 100) + '%' : '—';
   const title = document.getElementById('memoEmptyTitle');
   const desc = document.getElementById('memoEmptyDesc');
-  if (total === 0) {
+  const statsEl = document.getElementById('memoEmptyStats');
+  const retryBtn = document.getElementById('btnMemoRetryWrong');
+
+  if (memoState.activeIds.length === 0) {
     title.textContent = '这一组暂无内容';
     desc.textContent = '返回目录选择其他题型或章节。';
+    statsEl.classList.add('hidden');
+    retryBtn.classList.add('hidden');
     document.getElementById('btnMemoRestart').classList.add('hidden');
   } else {
-    title.textContent = '本组已完成';
-    desc.textContent = `已过完「${memoState.scopeLabel}」共 ${total} 项。可以再来一轮，或返回目录切换题型。`;
+    title.textContent = '本轮学练已完成';
+    desc.textContent = `「${memoState.scopeLabel}」已完成本轮学习与检测。做错的题已标为「待巩固」，随时可重测。`;
+    statsEl.innerHTML = `
+      <div class="memo-stat-cell"><strong>${rs.learnCount}</strong><span>学习卡片</span></div>
+      <div class="memo-stat-cell"><strong style="color:var(--ok);">${rs.quizRight}</strong><span>检测答对</span></div>
+      <div class="memo-stat-cell"><strong style="color:var(--bad);">${rs.quizWrong}</strong><span>答错 (${acc})</span></div>
+    `;
+    statsEl.classList.remove('hidden');
     document.getElementById('btnMemoRestart').classList.remove('hidden');
+    retryBtn.classList.toggle('hidden', rs.wrongIds.length === 0);
+    retryBtn.textContent = `再测错项 (${rs.wrongIds.length})`;
   }
   updateMemoProgress();
 }
@@ -2934,139 +3487,376 @@ function renderMemoEmpty() {
 function getMemoStatusBadge(p) {
   if (p.weak) return { cls: 'badge-state-wrong', text: p.againCount > 0 ? `待巩固 ×${p.againCount}` : '待巩固' };
   if (p.status === 'fuzzy') return { cls: 'badge-state-review', text: '模糊' };
-  if (p.status === 'good') return { cls: 'badge-state-mastered', text: '已会' };
+  if (p.status === 'good') return { cls: 'badge-state-mastered', text: p.passCount > 0 ? `已掌握` : '记住' };
   return { cls: 'badge-state-new', text: '新卡' };
 }
 
+function parseStudyMarked(raw, revealAll) {
+  return raw.split(/(\{\{.*?\}\})/g).map(seg => {
+    if (seg.startsWith('{{') && seg.endsWith('}}')) {
+      const inner = escHtml(seg.slice(2, -2));
+      return `<span class="cloze-blank ${revealAll ? 'revealed' : ''}">${inner}</span>`;
+    }
+    return escHtml(seg);
+  }).join('');
+}
+
+function isSlotUnordered(spec, idx) {
+  return (spec.unordered || []).some(g => g.includes(idx));
+}
+
+// 核心判分函数：严格区分「无序并列组」与「严格顺序/对应空」
+function evaluateWordBank(spec) {
+  const n = spec.answers.length;
+  const picked = memoState.wbPicks.map(bi => bi === null ? '' : spec.bank[bi]);
+  const slotOk = new Array(n).fill(false);
+  const covered = new Set();
+
+  // 1) 无序组：只要该组内填入的词集合与答案词集合一致（不计顺序），全部算对！
+  (spec.unordered || []).forEach(group => {
+    group.forEach(i => covered.add(i));
+    const expectedCounts = {};
+    group.forEach(i => {
+      const w = spec.answers[i];
+      expectedCounts[w] = (expectedCounts[w] || 0) + 1;
+    });
+    group.forEach(i => {
+      const w = picked[i];
+      if (w && expectedCounts[w] > 0) {
+        slotOk[i] = true;
+        expectedCounts[w] -= 1;
+      }
+    });
+  });
+
+  // 2) 严格对应/有序空：必须与该位置答案一致
+  for (let i = 0; i < n; i++) {
+    if (!covered.has(i)) {
+      slotOk[i] = (picked[i] === spec.answers[i]);
+    }
+  }
+
+  return {
+    allOk: slotOk.every(Boolean),
+    slotOk,
+    okCount: slotOk.filter(Boolean).length,
+    total: n
+  };
+}
+
+function syncMemoDockButtons(phase) {
+  const btnReveal = document.getElementById('btnMemoReveal');
+  const btnSubmit = document.getElementById('btnMemoSubmit');
+  const btnNext = document.getElementById('btnMemoNext');
+  const rateGroup = document.getElementById('memoRateGroup');
+
+  btnReveal.classList.add('hidden');
+  btnSubmit.classList.add('hidden');
+  btnNext.classList.add('hidden');
+  rateGroup.classList.add('hidden');
+
+  if (phase === 'learn-front') {
+    btnReveal.textContent = '查看内容';
+    btnReveal.classList.remove('hidden');
+  } else if (phase === 'learn-rate') {
+    rateGroup.classList.remove('hidden');
+  } else if (phase === 'quiz-active') {
+    btnSubmit.textContent = '检查答案';
+    btnSubmit.classList.remove('hidden');
+    const spec = memoState.quizSpec;
+    if (spec && spec.kind === 'wb') {
+      btnSubmit.disabled = memoState.wbPicks.some(x => x === null);
+    } else if (spec && spec.kind === 'multi') {
+      btnSubmit.disabled = memoState.optChosen.size === 0;
+    } else {
+      btnSubmit.classList.add('hidden'); // mcq 单选点击即判分
+    }
+  } else if (phase === 'quiz-done') {
+    btnNext.textContent = '继续';
+    btnNext.classList.remove('hidden');
+  }
+}
+
 function renderMemoCard() {
-  const item = MEMO_MAP[memoState.currentId];
+  const task = memoState.currentTask;
+  if (!task) return;
+  const item = MEMO_MAP[task.id];
   if (!item) return;
   const p = getMemoProg(item.id);
+  const isQuiz = task.phase === 'quiz';
 
+  // Toolbar mode pills
+  document.getElementById('btnMemoStudyMode').classList.toggle('active', memoState.runMode === 'cycle');
+  document.getElementById('btnMemoTestMode').classList.toggle('active', memoState.runMode === 'quiz');
+  document.getElementById('btnMemoOrderToggle').textContent = memoState.order === 'shuffle' ? '乱序' : '顺序';
+
+  // Badges
   const st = getMemoStatusBadge(p);
+  const phaseBadge = isQuiz
+    ? `<span class="badge memo-phase-quiz">${task.isRetry ? '错题重测' : (task.isReview ? '巩固抽查' : '随堂测')}</span>`
+    : `<span class="badge memo-phase-badge">学习</span>`;
   const typeLabel = item.type === 'term' ? '名解' : (item.type === 'cloze' ? '填空' : '问答');
-  let badgesHtml = `
-    <span class="badge badge-type">${typeLabel}</span>
-    <span class="badge badge-sec">${item.secTitle}</span>
-    <span class="badge ${st.cls}">${st.text}</span>
-  `;
+  let badgesHtml = `${phaseBadge}<span class="badge badge-type">${typeLabel}</span><span class="badge ${st.cls}">${st.text}</span>`;
   if (memoState.queue.length > 0) {
-    const shownIdx = Math.min(memoState.pos, memoState.queue.length);
-    badgesHtml += `<span class="badge badge-quick">${shownIdx} / ${memoState.queue.length}</span>`;
+    badgesHtml += `<span class="badge badge-quick">${Math.min(memoState.pos, memoState.queue.length)} / ${memoState.queue.length}</span>`;
   }
   document.getElementById('memoBadges').innerHTML = badgesHtml;
 
+  // Card tools
   const btnStar = document.getElementById('btnMemoStar');
   btnStar.classList.toggle('starred', !!p.starred);
   btnStar.textContent = p.starred ? '已标星' : '标星';
-
   const btnMode = document.getElementById('btnMemoModeToggle');
-  if (item.type === 'term') {
-    btnMode.textContent = memoState.clozeMode ? '挖空' : '全文';
-    btnMode.classList.toggle('active', memoState.clozeMode);
-  } else if (item.type === 'cloze') {
-    btnMode.textContent = memoState.allRevealed ? '全遮' : '全显';
-    btnMode.classList.toggle('active', memoState.allRevealed);
-  } else {
-    btnMode.textContent = memoState.allRevealed ? '全收' : '全展';
-    btnMode.classList.toggle('active', memoState.allRevealed);
+  btnMode.classList.toggle('hidden', isQuiz);
+  if (!isQuiz) {
+    if (item.type === 'essay') btnMode.textContent = memoState.allRevealed ? '全收' : '全展';
+    else if (item.type === 'cloze') btnMode.textContent = memoState.clozeHide ? '全显' : '全遮';
+    else btnMode.classList.add('hidden');
   }
 
-  document.getElementById('btnMemoOrderToggle').textContent = memoState.order === 'shuffle' ? '乱序' : '顺序';
-  document.getElementById('memoTitle').textContent = item.title;
+  document.getElementById('btnMemoPrev').disabled = memoState.histIdx <= 0;
 
+  const contentEl = document.getElementById('memoContent');
   const cueEl = document.getElementById('memoCue');
-  if (item.type === 'term' && item.cue) {
-    cueEl.textContent = `踩分提示：${item.cue}`;
-    cueEl.classList.remove('hidden');
-  } else if (item.type === 'essay' && item.ref) {
+  const clearWeakHtml = p.weak
+    ? `<div style="margin-top:10px;text-align:right;"><button class="mini-btn" id="btnMemoClearWeak">移出待巩固</button></div>`
+    : '';
+  const bindClearWeak = () => {
+    const cw = document.getElementById('btnMemoClearWeak');
+    if (cw) cw.addEventListener('click', () => {
+      p.weak = false;
+      saveMemoState();
+      updateWrongCounts();
+      renderMemoCard();
+      updateMemoProgress();
+      showToast('已移出待巩固');
+    });
+  };
+
+  // ==================== QUIZ PHASE (Duolingo Word Bank / MCQ / Multi) ====================
+  if (isQuiz && memoState.quizSpec) {
+    const spec = memoState.quizSpec;
+    document.getElementById('memoTitle').textContent = spec.title;
+    cueEl.classList.add('hidden');
+
+    if (spec.kind === 'wb') {
+      const evalRes = memoState.quizSubmitted ? evaluateWordBank(spec) : null;
+      const hasUnordered = (spec.unordered || []).length > 0;
+      const hasOrdered = spec.answers.some((_, i) => !isSlotUnordered(spec, i));
+      let orderHint = '点选下方词块填入空白';
+      if (hasUnordered && !hasOrdered) orderHint = '点选词块填入 · 虚线框内顺序不限';
+      else if (hasUnordered && hasOrdered) orderHint = '虚线框内顺序不限 · 实线框需严格对应';
+      else orderHint = '按顺序/对应关系点选填入';
+
+      // Render sentence with clickable slots
+      const sentHtml = spec.parts.map(pt => {
+        if (pt.text !== undefined) return escHtml(pt.text);
+        const i = pt.slot;
+        const bi = memoState.wbPicks[i];
+        const word = bi !== null ? spec.bank[bi] : '';
+        const cls = ['wb-slot'];
+        if (isSlotUnordered(spec, i)) cls.push('unordered');
+        if (memoState.quizSubmitted) {
+          cls.push(evalRes.slotOk[i] ? 'ok' : 'bad');
+        } else if (bi !== null) {
+          cls.push('filled');
+        } else if (i === memoState.wbActiveSlot) {
+          cls.push('active');
+        }
+        const label = bi !== null ? escHtml(word) : (memoState.quizSubmitted ? '空' : '　　');
+        return `<button type="button" class="${cls.join(' ')}" data-slot="${i}">${label}</button>`;
+      }).join('');
+
+      // Used bank indices set
+      const usedSet = new Set(memoState.wbPicks.filter(x => x !== null));
+      const bankHtml = memoState.quizSubmitted ? '' : `
+        <div class="wb-hint-row">
+          <span>${orderHint}</span>
+          <button type="button" class="mini-btn" id="btnWbClear">清空</button>
+        </div>
+        <div class="wb-bank">
+          ${spec.bank.map((w, bi) => `<button type="button" class="wb-chip ${usedSet.has(bi) ? 'used' : ''}" data-bidx="${bi}">${escHtml(w)}</button>`).join('')}
+        </div>
+      `;
+
+      let resultHtml = '';
+      if (memoState.quizSubmitted) {
+        const ansLine = !evalRes.allOk
+          ? `<div class="wb-ans-list"><strong>参考答案：</strong>${spec.answers.map(a => escHtml(a)).join(' 、 ')}</div>`
+          : '';
+        resultHtml = `
+          <div class="memo-result-banner ${evalRes.allOk ? 'ok' : 'bad'}">
+            <strong>${evalRes.allOk ? '✓ 全部正确！' : `✕ 答对 ${evalRes.okCount} / ${evalRes.total}，稍后重测`}</strong>
+            ${spec.tip ? `<div class="memo-result-tip">要点：${escHtml(spec.tip)}</div>` : ''}
+          </div>
+          ${ansLine}
+        `;
+      }
+
+      contentEl.innerHTML = `<div class="memo-body" style="line-height:2.1;">${sentHtml}</div>${bankHtml}${resultHtml}${clearWeakHtml}`;
+      bindClearWeak();
+
+      if (!memoState.quizSubmitted) {
+        // Click a slot: if filled, return chip to bank; if empty, set active focus
+        contentEl.querySelectorAll('.wb-slot').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const si = Number(btn.dataset.slot);
+            if (memoState.wbPicks[si] !== null) {
+              memoState.wbPicks[si] = null;
+            }
+            memoState.wbActiveSlot = si;
+            renderMemoCard();
+          });
+        });
+        // Click a word bank chip: place into active slot (or first empty)
+        contentEl.querySelectorAll('.wb-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const bi = Number(btn.dataset.bidx);
+            if (memoState.wbPicks.includes(bi)) return;
+            let target = memoState.wbActiveSlot;
+            if (target === null || target < 0 || memoState.wbPicks[target] !== null) {
+              target = memoState.wbPicks.findIndex(x => x === null);
+            }
+            if (target === -1) return;
+            memoState.wbPicks[target] = bi;
+            const nextEmpty = memoState.wbPicks.findIndex(x => x === null);
+            memoState.wbActiveSlot = nextEmpty !== -1 ? nextEmpty : -1;
+            renderMemoCard();
+          });
+        });
+        const clr = document.getElementById('btnWbClear');
+        if (clr) clr.addEventListener('click', () => {
+          memoState.wbPicks = spec.answers.map(() => null);
+          memoState.wbActiveSlot = 0;
+          renderMemoCard();
+        });
+        syncMemoDockButtons('quiz-active');
+      } else {
+        syncMemoDockButtons('quiz-done');
+      }
+      return;
+    }
+
+    // MCQ / Multi-select check
+    const isMulti = spec.kind === 'multi';
+    const ansSet = new Set(spec.ans);
+    const optsHtml = spec.opts.map((opt, idx) => {
+      const cls = ['opt-btn'];
+      let mark = '';
+      const chosen = memoState.optChosen.has(idx);
+      if (memoState.quizSubmitted) {
+        if (ansSet.has(idx)) { cls.push('correct'); mark = '✓'; }
+        else if (chosen) { cls.push('wrong'); mark = '✕'; }
+        else cls.push('dimmed');
+      } else if (chosen) {
+        cls.push('selected');
+      }
+      return `
+        <button type="button" class="${cls.join(' ')}" data-midx="${idx}" ${memoState.quizSubmitted ? 'disabled' : ''}>
+          <span class="opt-key">${LETTERS[idx]}</span>
+          <span class="opt-text">${escHtml(opt)}</span>
+          <span class="opt-status">${mark}</span>
+        </button>
+      `;
+    }).join('');
+
+    let resultHtml = '';
+    if (memoState.quizSubmitted) {
+      resultHtml = `
+        <div class="memo-result-banner ${memoState.quizPassed ? 'ok' : 'bad'}">
+          <strong>${memoState.quizPassed ? '✓ 回答正确！' : '✕ 回答有误，已加入待巩固并稍后重测'}</strong>
+          ${spec.exp ? `<div class="memo-result-tip">解析：${escHtml(spec.exp)}</div>` : ''}
+        </div>
+      `;
+    }
+
+    contentEl.innerHTML = `
+      <div class="memo-body" style="font-weight:600;margin-bottom:10px;">${isMulti ? '【多选】' : ''}${escHtml(spec.q)}</div>
+      <div class="options-list">${optsHtml}</div>
+      ${resultHtml}
+      ${clearWeakHtml}
+    `;
+    bindClearWeak();
+    if (!memoState.quizSubmitted) {
+      contentEl.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.midx);
+          if (isMulti) {
+            if (memoState.optChosen.has(idx)) memoState.optChosen.delete(idx);
+            else memoState.optChosen.add(idx);
+            renderMemoCard();
+          } else {
+            memoState.optChosen = new Set([idx]);
+            submitMemoQuiz();
+          }
+        });
+      });
+      syncMemoDockButtons('quiz-active');
+    } else {
+      syncMemoDockButtons('quiz-done');
+    }
+    return;
+  }
+
+  // ==================== LEARN PHASE (Clear, Structured, Highlighted) ====================
+  document.getElementById('memoTitle').textContent = item.title;
+  if (item.type === 'essay' && item.ref) {
     cueEl.textContent = `对应章节：${item.ref}`;
     cueEl.classList.remove('hidden');
   } else {
     cueEl.classList.add('hidden');
   }
 
-  const contentEl = document.getElementById('memoContent');
-  const btnReveal = document.getElementById('btnMemoReveal');
-  const rateGroup = document.getElementById('memoRateGroup');
-  document.getElementById('btnMemoPrev').disabled = memoState.histIdx <= 0;
+  const coreTipHtml = (item.core || item.tip)
+    ? `<div class="memo-core-tip"><strong>核心要点：</strong>${escHtml(item.core || item.tip)}</div>`
+    : '';
 
   if (item.type === 'term') {
-    if (!memoState.revealedTerm) {
-      contentEl.innerHTML = `<div class="memo-reveal-box" id="memoRevealBox"><strong>先在脑海里组织三段式答案</strong><small>点击此处或下方「查看答案」揭晓踩分点</small></div>`;
-      document.getElementById('memoRevealBox').addEventListener('click', () => {
-        memoState.revealedTerm = true;
-        renderMemoCard();
-      });
-      btnReveal.classList.remove('hidden');
-      rateGroup.classList.add('hidden');
-    } else {
-      const clearWeakBtn = p.weak
-        ? `<div style="margin-top:10px;text-align:right;"><button class="mini-btn" id="btnMemoClearWeak">移出待巩固</button></div>`
-        : '';
-      contentEl.innerHTML = `<div class="memo-body">${parseMarkedText(item.body, memoState.clozeMode, memoState.allRevealed)}</div>${clearWeakBtn}`;
-      contentEl.querySelectorAll('.cloze-blank').forEach(el => {
-        el.addEventListener('click', () => el.classList.toggle('revealed'));
-      });
-      const cw = document.getElementById('btnMemoClearWeak');
-      if (cw) cw.addEventListener('click', () => { p.weak = false; p.status = 'good'; saveMemoState(); renderMemoCard(); updateMemoProgress(); showToast('已移出待巩固'); });
-      btnReveal.classList.add('hidden');
-      rateGroup.classList.remove('hidden');
-    }
-  } else if (item.type === 'cloze') {
-    const clearWeakBtn = p.weak
-      ? `<div style="margin-top:10px;text-align:right;"><button class="mini-btn" id="btnMemoClearWeak">移出待巩固</button></div>`
-      : '';
-    contentEl.innerHTML = `<div class="memo-body">${parseMarkedText(item.body, true, memoState.allRevealed)}</div>${clearWeakBtn}`;
-    contentEl.querySelectorAll('.cloze-blank').forEach(el => {
-      el.addEventListener('click', () => el.classList.toggle('revealed'));
-    });
-    const cw = document.getElementById('btnMemoClearWeak');
-    if (cw) cw.addEventListener('click', () => { p.weak = false; p.status = 'good'; saveMemoState(); renderMemoCard(); updateMemoProgress(); showToast('已移出待巩固'); });
-    btnReveal.classList.add('hidden');
-    rateGroup.classList.remove('hidden');
-  } else if (item.type === 'essay') {
-    const introHtml = item.intro ? `<div class="essay-intro">${item.intro}</div>` : '';
-    const pointsHtml = item.points.map((pt, i) => `
-      <div class="essay-item ${memoState.allRevealed ? 'open' : ''}">
-        <button class="essay-head" data-pt="${i}">
-          <span>${pt.h}</span>
-          <span class="essay-arrow">▾</span>
-        </button>
-        <div class="essay-content">${parseMarkedText(pt.b, false, true)}</div>
+    const partsHtml = (item.parts || []).map(pt => `
+      <div class="term-part">
+        <span class="term-part-label">${escHtml(pt.label)}</span>
+        <span>${renderHighlights(pt.text)}</span>
       </div>
     `).join('');
-
+    contentEl.innerHTML = `<div class="term-parts">${partsHtml}</div>${coreTipHtml}${clearWeakHtml}`;
+    bindClearWeak();
+    syncMemoDockButtons('learn-rate');
+  } else if (item.type === 'cloze') {
+    contentEl.innerHTML = `<div class="memo-body">${parseStudyMarked(item.body, !memoState.clozeHide)}</div>${coreTipHtml}${clearWeakHtml}`;
+    contentEl.querySelectorAll('.cloze-blank').forEach(el => el.addEventListener('click', () => el.classList.toggle('revealed')));
+    bindClearWeak();
+    syncMemoDockButtons('learn-rate');
+  } else if (item.type === 'essay') {
+    const pointsHtml = (item.points || []).map((pt, i) => `
+      <div class="essay-item ${memoState.allRevealed ? 'open' : ''}">
+        <button type="button" class="essay-head" data-pt="${i}">
+          <span>${escHtml(pt.h)}</span>
+          <span class="essay-arrow">▾</span>
+        </button>
+        <div class="essay-content">${renderHighlights(pt.b)}</div>
+      </div>
+    `).join('');
     let tableHtml = '';
     if (item.table) {
       const t = item.table;
-      const thead = `<tr>${t.headers.map(h => `<th>${h}</th>`).join('')}</tr>`;
+      const thead = `<tr>${t.headers.map(h => `<th>${escHtml(h)}</th>`).join('')}</tr>`;
       const tbody = t.rows.map(row => `<tr>${row.map((cell, ci) => {
-        if (ci === 0) return `<td class="row-label">${cell}</td>`;
-        return `<td class="mask-cell ${memoState.allRevealed ? 'revealed' : ''}">${cell}</td>`;
+        if (ci === 0) return `<td class="row-label">${escHtml(cell)}</td>`;
+        return `<td class="mask-cell ${memoState.allRevealed ? 'revealed' : ''}">${renderHighlights(cell)}</td>`;
       }).join('')}</tr>`).join('');
       tableHtml = `
         <div class="memo-table-wrap">
           <div class="memo-table-head">
-            <span>${t.title}</span>
-            <button class="mini-btn" id="btnToggleMemoTable">${memoState.allRevealed ? '全遮表格' : '全显表格'}</button>
+            <span>${escHtml(t.title)}</span>
+            <button type="button" class="mini-btn" id="btnToggleMemoTable">${memoState.allRevealed ? '全遮表格' : '全显表格'}</button>
           </div>
           <table class="memo-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table>
         </div>
       `;
     }
-
-    const clearWeakBtn = p.weak
-      ? `<div style="margin-top:10px;text-align:right;"><button class="mini-btn" id="btnMemoClearWeak">移出待巩固</button></div>`
-      : '';
-    contentEl.innerHTML = `${introHtml}<div class="essay-list">${pointsHtml}</div>${tableHtml}${clearWeakBtn}`;
-
-    contentEl.querySelectorAll('.essay-head').forEach(btn => {
-      btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
-    });
-    contentEl.querySelectorAll('.mask-cell').forEach(td => {
-      td.addEventListener('click', () => td.classList.toggle('revealed'));
-    });
+    contentEl.innerHTML = `${coreTipHtml}<div class="essay-list" style="margin-top:10px;">${pointsHtml}</div>${tableHtml}${clearWeakHtml}`;
+    contentEl.querySelectorAll('.essay-head').forEach(btn => btn.addEventListener('click', () => btn.parentElement.classList.toggle('open')));
+    contentEl.querySelectorAll('.mask-cell').forEach(td => td.addEventListener('click', () => td.classList.toggle('revealed')));
     const tblBtn = document.getElementById('btnToggleMemoTable');
     if (tblBtn) {
       tblBtn.addEventListener('click', () => {
@@ -3076,48 +3866,117 @@ function renderMemoCard() {
         tblBtn.textContent = anyHidden ? '全遮表格' : '全显表格';
       });
     }
-    const cw = document.getElementById('btnMemoClearWeak');
-    if (cw) cw.addEventListener('click', () => { p.weak = false; p.status = 'good'; saveMemoState(); renderMemoCard(); updateMemoProgress(); showToast('已移出待巩固'); });
-
-    btnReveal.classList.add('hidden');
-    rateGroup.classList.remove('hidden');
+    bindClearWeak();
+    syncMemoDockButtons('learn-rate');
   }
 }
 
-function rateMemoCard(rate) {
-  const id = memoState.currentId;
-  if (!id || !MEMO_MAP[id]) return;
-  const p = getMemoProg(id);
+function submitMemoQuiz() {
+  const task = memoState.currentTask;
+  const spec = memoState.quizSpec;
+  if (!task || !spec || memoState.quizSubmitted) return;
+  const p = getMemoProg(task.id);
+  let passed = false;
+
+  if (spec.kind === 'wb') {
+    const res = evaluateWordBank(spec);
+    passed = res.allOk;
+  } else {
+    const ansSet = new Set(spec.ans);
+    passed = memoState.optChosen.size === ansSet.size && spec.ans.every(a => memoState.optChosen.has(a));
+  }
+
+  memoState.quizSubmitted = true;
+  memoState.quizPassed = passed;
   p.seen += 1;
 
-  const randIn = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-  const retries = memoState.retryCounts[id] || 0;
-
-  if (rate === 'again') {
-    p.status = 'weak';
-    p.weak = true;
-    p.againCount += 1;
-    if (retries < 2) {
-      const insertAt = Math.min(memoState.queue.length, memoState.pos + randIn(4, 6));
-      memoState.queue.splice(insertAt, 0, id);
-      memoState.retryCounts[id] = retries + 1;
-    }
-    showToast('已记入待巩固，稍后重现');
-  } else if (rate === 'fuzzy') {
-    p.status = 'fuzzy';
-    if (retries < 1) {
-      const insertAt = Math.min(memoState.queue.length, memoState.pos + randIn(10, 14));
-      memoState.queue.splice(insertAt, 0, id);
-      memoState.retryCounts[id] = retries + 1;
-    }
-    showToast('稍后再过一遍');
-  } else {
+  if (passed) {
+    p.passCount += 1;
     p.status = 'good';
+    memoState.roundStats.quizRight += 1;
+    playTone(true);
+  } else {
+    p.failCount += 1;
+    p.againCount += 1;
+    p.weak = true;
+    p.status = 'weak';
+    memoState.roundStats.quizWrong += 1;
+    if (!memoState.roundStats.wrongIds.includes(task.id)) memoState.roundStats.wrongIds.push(task.id);
+    playTone(false);
+
+    // 错题自动重插到后面 2–4 步后重新检测（最多重插 2 次避免死循环）
+    const retries = memoState.retryCounts[task.id] || 0;
+    if (retries < 2) {
+      const insertAt = Math.min(memoState.queue.length, memoState.pos + 2 + Math.floor(Math.random() * 2));
+      const it = MEMO_MAP[task.id];
+      memoState.queue.splice(insertAt, 0, {
+        id: task.id,
+        phase: 'quiz',
+        isRetry: true,
+        variant: it.type === 'term' ? (task.variant === 'wb' ? 'mcq' : 'wb') : 'wb',
+        checkIdx: task.checkIdx
+      });
+      memoState.retryCounts[task.id] = retries + 1;
+    }
   }
 
   saveMemoState();
   updateWrongCounts();
-  loadMemoCard();
+  renderMemoCard();
+  updateMemoProgress();
+}
+
+// 学习阶段自评：纯步数驱动，绝无“1天后/5分钟后”假时间！
+function rateMemoLearn(rate) {
+  const task = memoState.currentTask;
+  if (!task) return;
+  const id = task.id;
+  const p = getMemoProg(id);
+  p.seen += 1;
+  memoState.roundStats.learnCount += 1;
+
+  const retries = memoState.retryCounts[id] || 0;
+  if (rate === 'again') {
+    p.weak = true;
+    p.status = 'weak';
+    p.againCount += 1;
+    if (retries < 2) {
+      // 忘了：马上在 2 步后额外插入一次复习测试
+      const it = MEMO_MAP[id];
+      const at = Math.min(memoState.queue.length, memoState.pos + 2);
+      memoState.queue.splice(at, 0, {
+        id,
+        phase: 'quiz',
+        isRetry: true,
+        variant: it.type === 'term' ? 'wb' : 'wb',
+        checkIdx: it.type === 'essay' ? 0 : undefined
+      });
+      memoState.retryCounts[id] = retries + 1;
+    }
+    showToast('已标记「待巩固」，马上多出检测');
+  } else if (rate === 'fuzzy') {
+    if (!p.weak) p.status = 'fuzzy';
+    if (retries < 1) {
+      const it = MEMO_MAP[id];
+      const at = Math.min(memoState.queue.length, memoState.pos + 5);
+      memoState.queue.splice(at, 0, {
+        id,
+        phase: 'quiz',
+        isReview: true,
+        variant: it.type === 'term' ? 'mcq' : 'wb',
+        checkIdx: it.type === 'essay' ? Math.min(1, (it.checks || []).length - 1) : undefined
+      });
+      memoState.retryCounts[id] = retries + 1;
+    }
+    showToast('已标记「模糊」，稍后再测');
+  } else {
+    if (!p.weak) p.status = 'good';
+    showToast('本批学完会自动随堂测一遍');
+  }
+
+  saveMemoState();
+  updateWrongCounts();
+  loadNextMemoTask();
 }
 
 function updateMemoProgress() {
@@ -3133,9 +3992,7 @@ function updateMemoProgress() {
 
   document.getElementById('memoScopeLabel').textContent = memoState.scopeLabel;
   const rem = Math.max(0, memoState.queue.length - memoState.pos);
-  document.getElementById('memoProgressLabel').textContent = total === 0
-    ? '· 0 项'
-    : (rem > 0 ? `· 剩 ${rem} 张 · 会 ${good}` : `· 已完成（会 ${good}）`);
+  document.getElementById('memoProgressLabel').textContent = rem > 0 ? `· 剩 ${rem} 步` : `· 已完成`;
 
   const pct = n => total ? (n / total * 100).toFixed(1) + '%' : '0%';
   document.getElementById('memoBarGood').style.width = pct(good);
@@ -3150,7 +4007,6 @@ function renderHomeDirectory() {
   const el = document.getElementById('homeDirectory');
   const sections = getSections();
 
-  // Objective stats
   const objTotal = QUESTIONS.length;
   const objMastered = QUESTIONS.filter(q => getProg(q.id).mastery === 'mastered').length;
   const objSeen = QUESTIONS.filter(q => getProg(q.id).seen > 0).length;
@@ -3185,20 +4041,20 @@ function renderHomeDirectory() {
     `;
   }).join('');
 
-  // Subjective cards (data-driven from MEMO_CATALOG so adding modules auto-renders!)
   const subjGroups = MEMO_CATALOG.flatMap(mod => mod.groups);
   const subjTotal = MEMO_ITEMS.length;
   const subjWeak = MEMO_ITEMS.filter(it => getMemoProg(it.id).weak).length;
+  const subjFuzzy = MEMO_ITEMS.filter(it => !getMemoProg(it.id).weak && getMemoProg(it.id).status === 'fuzzy').length;
   const subjStar = MEMO_ITEMS.filter(it => getMemoProg(it.id).starred).length;
 
   const subjHtml = subjGroups.map(grp => {
     const allItems = grp.sections.flatMap(s => s.items);
-    const goodCount = allItems.filter(it => getMemoProg(it.id).status === 'good').length;
+    const goodCount = allItems.filter(it => !getMemoProg(it.id).weak && getMemoProg(it.id).status === 'good').length;
     const weakCount = allItems.filter(it => getMemoProg(it.id).weak).length;
     const pct = allItems.length ? Math.round(goodCount / allItems.length * 100) : 0;
     const pills = grp.sections.map(sec => {
       const sw = sec.items.filter(it => getMemoProg(it.id).weak).length;
-      const shortName = sec.title.replace('高频名解', '').replace('填空考点', '').replace('（4 道）', '').trim();
+      const shortName = sec.title.replace('高频名解', '').replace('填空', '').replace('（4 道）', '').trim();
       return `<button class="home-pill" data-start-memo-sec="${sec.id}">${shortName} (${sec.items.length})${sw ? ` · 待${sw}` : ''}</button>`;
     }).join('');
     return `
@@ -3208,8 +4064,11 @@ function renderHomeDirectory() {
           <span class="home-card-count">${allItems.length} 项${grp.tag ? ` · ${grp.tag}` : ''}</span>
         </div>
         <div class="home-mini-bar"><div style="width:${pct}%;background:#7c3aed;"></div></div>
-        <div class="home-card-meta">已会 ${goodCount}/${allItems.length}${weakCount ? ` · <span style="color:var(--bad);font-weight:700;">待巩固 ${weakCount}</span>` : ''}</div>
-        <div class="home-card-pills">${pills}</div>
+        <div class="home-card-meta">已掌握 ${goodCount}/${allItems.length}${weakCount ? ` · <span style="color:var(--bad);font-weight:700;">待巩固 ${weakCount}</span>` : ''}</div>
+        <div class="home-card-pills">
+          <button class="home-pill home-pill-due" data-test-memo-grp="${grp.id}">直接测验</button>
+          ${pills}
+        </div>
       </div>
     `;
   }).join('');
@@ -3231,14 +4090,16 @@ function renderHomeDirectory() {
 
     <section class="home-section" style="margin-top:18px;">
       <div class="home-sec-head">
-        <h2><span class="home-tag home-tag-subj">主观题</span> 考前速记手册</h2>
-        <span class="home-sec-sub">共 ${subjTotal} 项 · 点卡片或章节直接背</span>
+        <h2><span class="home-tag home-tag-subj">主观题</span> 考前速记（学练循环）</h2>
+        <span class="home-sec-sub">共 ${subjTotal} 项 · 选词填空 + 概念辨析</span>
       </div>
       <div class="home-grid">${subjHtml}</div>
       <div class="home-quick-row">
-        <button class="home-pill ${subjWeak ? 'home-pill-weak' : ''}" id="homeMemoWeak">只背待巩固 (${subjWeak})</button>
-        <button class="home-pill" id="homeMemoStar">标星速记 (${subjStar})</button>
-        <button class="home-pill" id="homeMemoAll">全部连背 (${subjTotal})</button>
+        <button class="home-pill ${subjWeak ? 'home-pill-weak' : ''}" id="homeMemoWeak">待巩固重测 (${subjWeak})</button>
+        <button class="home-pill" id="homeMemoFuzzy">模糊加强 (${subjFuzzy})</button>
+        <button class="home-pill" id="homeMemoCycleAll">全部学练循环</button>
+        <button class="home-pill" id="homeMemoTestAll">全部随机直测</button>
+        <button class="home-pill" id="homeMemoStar">标星 (${subjStar})</button>
       </div>
     </section>
   `;
@@ -3288,34 +4149,54 @@ function renderHomeDirectory() {
   });
   document.getElementById('homeGoOverview').addEventListener('click', () => switchView('overview'));
 
+  el.querySelectorAll('[data-test-memo-grp]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const gid = btn.dataset.testMemoGrp;
+      const items = MEMO_ITEMS.filter(it => it.grpId === gid);
+      if (items.length) startMemoScope(items.map(x => x.id), items[0].grpTitle + ' · 直测', 'quiz');
+    });
+  });
   el.querySelectorAll('[data-start-memo-sec]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       const sid = btn.dataset.startMemoSec;
       const items = MEMO_ITEMS.filter(it => it.secId === sid);
-      if (items.length) startMemoScope(items.map(x => x.id), items[0].secTitle);
+      if (items.length) startMemoScope(items.map(x => x.id), items[0].secTitle, 'cycle');
     });
   });
   el.querySelectorAll('[data-start-memo-grp]').forEach(card => {
     card.addEventListener('click', () => {
       const gid = card.dataset.startMemoGrp;
       const items = MEMO_ITEMS.filter(it => it.grpId === gid);
-      if (items.length) startMemoScope(items.map(x => x.id), items[0].grpTitle);
+      if (items.length) startMemoScope(items.map(x => x.id), items[0].grpTitle, 'cycle');
     });
   });
 
   document.getElementById('homeMemoWeak').addEventListener('click', () => {
     const ids = MEMO_ITEMS.filter(it => getMemoProg(it.id).weak).map(x => x.id);
-    if (!ids.length) { showToast('目前还没有待巩固的主观速记'); return; }
-    startMemoScope(ids, '待巩固速记');
+    if (!ids.length) { showToast('目前还没有待巩固的主观项'); return; }
+    startMemoScope(ids, '待巩固重测', 'quiz');
+  });
+  document.getElementById('homeMemoFuzzy').addEventListener('click', () => {
+    const ids = MEMO_ITEMS.filter(it => !getMemoProg(it.id).weak && getMemoProg(it.id).status === 'fuzzy').map(x => x.id);
+    if (!ids.length) { showToast('目前没有标为模糊的主观项'); return; }
+    startMemoScope(ids, '模糊加强', 'quiz');
+  });
+  document.getElementById('homeMemoCycleAll').addEventListener('click', () => {
+    memoState.order = 'shuffle';
+    saveMemoState();
+    startMemoScope(MEMO_ITEMS.map(x => x.id), '全部学练循环', 'cycle');
+  });
+  document.getElementById('homeMemoTestAll').addEventListener('click', () => {
+    memoState.order = 'shuffle';
+    saveMemoState();
+    startMemoScope(MEMO_ITEMS.map(x => x.id), '全部随机直测', 'quiz');
   });
   document.getElementById('homeMemoStar').addEventListener('click', () => {
     const ids = MEMO_ITEMS.filter(it => getMemoProg(it.id).starred).map(x => x.id);
-    if (!ids.length) { showToast('还没有标星的速记卡片'); return; }
-    startMemoScope(ids, '标星速记');
-  });
-  document.getElementById('homeMemoAll').addEventListener('click', () => {
-    startMemoScope(MEMO_ITEMS.map(x => x.id), '全部速记');
+    if (!ids.length) { showToast('还没有标星的主观项'); return; }
+    startMemoScope(ids, '标星速记', 'cycle');
   });
 }
 
@@ -3346,10 +4227,10 @@ function renderWrongMemoList() {
           <div class="badges">
             <span class="badge badge-type">${typeLabel}</span>
             <span class="badge badge-sec">${it.secTitle}</span>
-            <span class="badge badge-state-wrong">忘了 ${p.againCount} 次</span>
+            <span class="badge badge-state-wrong">错了/忘了 ${p.againCount} 次</span>
           </div>
           <div style="display:flex;gap:5px;">
-            <button class="mini-btn" data-jump-wm="${it.id}">去背诵</button>
+            <button class="mini-btn" data-jump-wm="${it.id}">去重测</button>
             <button class="mini-btn" data-clear-wm="${it.id}">移出</button>
           </div>
         </div>
@@ -3361,14 +4242,13 @@ function renderWrongMemoList() {
     btn.addEventListener('click', () => {
       const id = btn.dataset.jumpWm;
       const weakIds = MEMO_ITEMS.filter(it => getMemoProg(it.id).weak).map(x => x.id);
-      startMemoScope(weakIds, '待巩固速记', id);
+      startMemoScope(weakIds, '待巩固重测', 'quiz', id);
     });
   });
   el.querySelectorAll('[data-clear-wm]').forEach(btn => {
     btn.addEventListener('click', () => {
       const p = getMemoProg(btn.dataset.clearWm);
       p.weak = false;
-      p.status = 'good';
       saveMemoState();
       updateWrongCounts();
       renderWrongMemoList();
@@ -3377,7 +4257,7 @@ function renderWrongMemoList() {
   });
 }
 
-// Wrong tab switch (Objective vs Subjective)
+// Wrong tab switch
 document.getElementById('wtabObj').addEventListener('click', () => {
   document.getElementById('wtabObj').classList.add('active');
   document.getElementById('wtabSubj').classList.remove('active');
@@ -3394,25 +4274,40 @@ document.getElementById('wtabSubj').addEventListener('click', () => {
   renderWrongMemoList();
 });
 
-// Memo view bindings
+// Memo bindings
 document.getElementById('btnMemoBackHome').addEventListener('click', () => switchView('home'));
 document.getElementById('btnMemoEmptyCatalog').addEventListener('click', () => switchView('home'));
+
+document.getElementById('btnMemoStudyMode').addEventListener('click', () => {
+  if (memoState.runMode === 'cycle') return;
+  memoState.runMode = 'cycle';
+  saveMemoState();
+  buildMemoQueue();
+  loadNextMemoTask();
+  showToast('已切到「学练循环」（学3张→随堂测）');
+});
+document.getElementById('btnMemoTestMode').addEventListener('click', () => {
+  if (memoState.runMode === 'quiz') return;
+  memoState.runMode = 'quiz';
+  saveMemoState();
+  buildMemoQueue();
+  loadNextMemoTask();
+  showToast('已切到「直测」模式');
+});
 
 document.getElementById('btnMemoOrderToggle').addEventListener('click', () => {
   memoState.order = memoState.order === 'order' ? 'shuffle' : 'order';
   saveMemoState();
   buildMemoQueue();
-  loadMemoCard();
+  loadNextMemoTask();
   showToast(memoState.order === 'shuffle' ? '已切换为乱序' : '已切换为顺序');
 });
 
 document.getElementById('btnMemoModeToggle').addEventListener('click', () => {
-  const item = MEMO_MAP[memoState.currentId];
-  if (!item) return;
-  if (item.type === 'term') {
-    memoState.clozeMode = !memoState.clozeMode;
-    memoState.allRevealed = false;
-    saveMemoState();
+  const task = memoState.currentTask;
+  const item = task ? MEMO_MAP[task.id] : null;
+  if (item && item.type === 'cloze') {
+    memoState.clozeHide = !memoState.clozeHide;
   } else {
     memoState.allRevealed = !memoState.allRevealed;
   }
@@ -3420,9 +4315,9 @@ document.getElementById('btnMemoModeToggle').addEventListener('click', () => {
 });
 
 document.getElementById('btnMemoStar').addEventListener('click', () => {
-  const item = MEMO_MAP[memoState.currentId];
-  if (!item) return;
-  const p = getMemoProg(item.id);
+  const task = memoState.currentTask;
+  if (!task) return;
+  const p = getMemoProg(task.id);
   p.starred = !p.starred;
   saveMemoState();
   renderMemoCard();
@@ -3433,26 +4328,28 @@ document.getElementById('btnMemoReveal').addEventListener('click', () => {
   memoState.revealedTerm = true;
   renderMemoCard();
 });
+document.getElementById('btnMemoSubmit').addEventListener('click', submitMemoQuiz);
+document.getElementById('btnMemoNext').addEventListener('click', loadNextMemoTask);
+
 document.querySelectorAll('#memoRateGroup .btn-rate').forEach(btn => {
-  btn.addEventListener('click', () => rateMemoCard(btn.dataset.rate));
+  btn.addEventListener('click', () => rateMemoLearn(btn.dataset.rate));
 });
 
 document.getElementById('btnMemoPrev').addEventListener('click', () => {
   if (memoState.histIdx > 0) {
     memoState.histIdx -= 1;
-    memoState.currentId = memoState.history[memoState.histIdx];
-    memoState.revealedTerm = true;
-    memoState.allRevealed = false;
-    document.getElementById('memoCard').classList.remove('hidden');
-    document.getElementById('memoEmptyState').classList.add('hidden');
-    renderMemoCard();
-    updateMemoProgress();
+    loadMemoTask(memoState.history[memoState.histIdx], true);
   }
 });
 
 document.getElementById('btnMemoRestart').addEventListener('click', () => {
   buildMemoQueue();
-  loadMemoCard();
+  loadNextMemoTask();
+});
+document.getElementById('btnMemoRetryWrong').addEventListener('click', () => {
+  const ids = memoState.roundStats.wrongIds.slice();
+  if (!ids.length) return;
+  startMemoScope(ids, '重测错项', 'quiz');
 });
 
 let memoInitialized = false;
@@ -3460,7 +4357,68 @@ function ensureMemoInit() {
   if (!memoInitialized) {
     memoInitialized = true;
     buildMemoQueue();
-    loadMemoCard();
+    loadNextMemoTask();
+  }
+}
+
+function updateResetMeta() {
+  const objSeen = QUESTIONS.filter(q => getProg(q.id).seen > 0).length;
+  const objWrong = QUESTIONS.filter(q => isInWrongBook(getProg(q.id))).length;
+  document.getElementById('resetMetaObj').textContent = objSeen
+    ? `已刷 ${objSeen} 题 · 错题 ${objWrong} 道`
+    : '暂无记录';
+
+  const metaForType = (type, elId) => {
+    const items = MEMO_ITEMS.filter(it => it.type === type);
+    const seen = items.filter(it => getMemoProg(it.id).seen > 0).length;
+    const weak = items.filter(it => getMemoProg(it.id).weak).length;
+    document.getElementById(elId).textContent = seen
+      ? `已学 ${seen} 项 · 待巩固 ${weak} 项`
+      : '暂无记录';
+  };
+  metaForType('term', 'resetMetaTerm');
+  metaForType('cloze', 'resetMetaCloze');
+  metaForType('essay', 'resetMetaEssay');
+}
+
+function resetMemoScope(scope) {
+  if (scope === 'all') {
+    memoState.progress = {};
+  } else {
+    MEMO_ITEMS.forEach(it => {
+      if (it.type === scope) delete memoState.progress[it.id];
+    });
+  }
+  saveMemoState();
+  // 若当前正在学练的分组包含被重置的题目，则重新构建队列回到第 1 张
+  const touchesActive = scope === 'all' || memoState.activeIds.some(id => MEMO_MAP[id] && MEMO_MAP[id].type === scope);
+  if (touchesActive && memoInitialized) {
+    buildMemoQueue();
+    loadNextMemoTask();
+  } else if (memoInitialized && memoState.currentTask) {
+    renderMemoCard();
+    updateMemoProgress();
+  }
+}
+
+function handleMemoKeydown(e, k) {
+  const task = memoState.currentTask;
+  if (!task) return;
+  if (k === 's') { document.getElementById('btnMemoStar').click(); return; }
+  if (k === 'arrowleft') { document.getElementById('btnMemoPrev').click(); return; }
+  if (k === 'enter' || k === ' ') {
+    if (task.phase === 'quiz') {
+      if (memoState.quizSubmitted) {
+        e.preventDefault();
+        loadNextMemoTask();
+      } else {
+        const submitBtn = document.getElementById('btnMemoSubmit');
+        if (!submitBtn.classList.contains('hidden') && !submitBtn.disabled) {
+          e.preventDefault();
+          submitMemoQuiz();
+        }
+      }
+    }
   }
 }
 
