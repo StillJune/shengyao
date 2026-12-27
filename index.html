@@ -38,6 +38,7 @@
     margin: 0;
     padding: 0;
     min-height: 100%;
+    overflow-x: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--text);
@@ -1094,12 +1095,15 @@
     display: flex;
     align-items: center;
     gap: 7px;
+    white-space: nowrap;
   }
   .home-tag {
     font-size: 11px;
     font-weight: 700;
     padding: 2px 8px;
     border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .home-tag-obj { background: var(--info-soft); color: var(--info); border: 1px solid var(--info-border); }
   .home-tag-subj { background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; }
@@ -1195,8 +1199,8 @@
   .home-quick-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 10px;
+    gap: 6px;
+    margin-top: 8px;
   }
   .wrong-tabs {
     display: inline-flex;
@@ -1494,17 +1498,96 @@
   .quiz-toolbar-wrap .drawer-toggle-row { flex: 1; min-width: 0; }
 
   @media (max-width: 640px) {
-    .home-grid { grid-template-columns: 1fr; }
-    .app { padding: env(safe-area-inset-top, 0px) 12px 16px; }
-    .brand h1 { font-size: 14px; }
-    .nav-tab { padding: 5px 8px; font-size: 12.5px; }
+    .app {
+      padding: calc(env(safe-area-inset-top, 0px) + 2px) 12px calc(32px + env(safe-area-inset-bottom, 0px));
+    }
+    /* Clean 2-row mobile header: brand + icons on row 1, full-width tabs on row 2 */
+    .topbar {
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 0 6px;
+    }
+    .brand { flex: 1; min-width: 0; }
+    .brand h1 { font-size: 15px; }
+    .icon-actions { order: 2; gap: 6px; }
+    .nav-tabs {
+      order: 3;
+      width: 100%;
+      justify-content: space-between;
+      border-radius: 11px;
+      padding: 3px;
+    }
+    .nav-tab {
+      flex: 1;
+      justify-content: center;
+      padding: 7px 6px;
+      font-size: 13px;
+    }
+
+    /* Compact mobile Home directory */
+    #viewHome { padding-bottom: 56px; }
+    .home-section { margin-top: 6px; }
+    .home-sec-head {
+      align-items: center;
+      margin: 12px 2px 7px;
+      gap: 6px;
+    }
+    .home-sec-head h2 { font-size: 14.5px; gap: 6px; }
+    .home-sec-sub { font-size: 11.5px; white-space: nowrap; }
+    .home-grid { grid-template-columns: 1fr; gap: 8px; }
+    /* Objective grid: full-width "全部单选" + 2-column "免疫学 / 微生物学" */
+    .home-grid-obj {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .home-grid-obj .home-card:first-child {
+      grid-column: 1 / -1;
+    }
+    .home-card {
+      padding: 11px 12px;
+      border-radius: 12px;
+      gap: 6px;
+    }
+    .home-card-title { font-size: 14.5px; }
+    .home-card-count { font-size: 11.5px; padding: 2px 7px; }
+    .home-card-meta { font-size: 11.5px; }
+    .home-card-pills { gap: 5px; }
+    .home-pill { padding: 4px 8.5px; font-size: 11.5px; white-space: nowrap; }
+    .home-quick-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .home-quick-row::-webkit-scrollbar { display: none; }
+
+    /* Compact mobile Memo toolbar */
+    .memo-toolbar { gap: 6px; padding: 5px 8px; }
+    .memo-toolbar-summary { font-size: 11.5px; gap: 4px; }
+    .memo-mode-seg button { padding: 3px 8px; font-size: 11.5px; }
+    .wb-chip { padding: 7px 11px; font-size: 13.5px; }
+    .wb-slot { min-width: 50px; padding: 1px 8px; font-size: 13.5px; }
+    .term-part { padding: 8px 10px; font-size: 13.5px; }
+
+    /* Safer bottom spacing for iOS floating address bar */
     .stats-strip { grid-template-columns: repeat(2, 1fr); }
-    .quiz-stage { padding: 10px 0 84px; }
-    .quiz-card { padding: 16px 14px 14px; }
-    .question-text { font-size: 16px; margin-bottom: 12px; }
+    .quiz-stage { padding: 10px 0 calc(96px + env(safe-area-inset-bottom, 0px)); }
+    .quiz-card { padding: 15px 13px 13px; }
+    .question-text { font-size: 15.5px; margin-bottom: 12px; }
     .opt-btn { padding: 10px 12px; font-size: 14.5px; }
+    .action-dock {
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
     .action-dock .btn-next-main { flex: 1; max-width: 220px; }
     .kbd-hints { display: none; }
+    .modal-backdrop { padding: 12px; align-items: flex-end; }
+    .modal {
+      max-height: 86vh;
+      max-height: 86dvh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 16px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+    }
   }
 </style>
 </head>
@@ -1730,7 +1813,7 @@
         <span id="memoProgressLabel">· 0 / 23</span>
       </div>
       <div class="memo-mode-seg" role="tablist" aria-label="学习模式">
-        <button id="btnMemoStudyMode" class="active" data-mmode="cycle" title="学 3 张后自动插随堂测">学练循环</button>
+        <button id="btnMemoStudyMode" class="active" data-mmode="cycle" title="学 3 张后自动插随堂测">学练</button>
         <button id="btnMemoTestMode" data-mmode="quiz" title="跳过看书直接测验">直测</button>
       </div>
     </div>
@@ -4076,29 +4159,29 @@ function renderHomeDirectory() {
   el.innerHTML = `
     <section class="home-section">
       <div class="home-sec-head">
-        <h2><span class="home-tag home-tag-obj">客观题</span> 单项选择题</h2>
-        <span class="home-sec-sub">共 ${objTotal} 题 · 点卡片直接开刷</span>
+        <h2><span class="home-tag home-tag-obj">客观题</span> 单项选择</h2>
+        <span class="home-sec-sub">共 ${objTotal} 题</span>
       </div>
-      <div class="home-grid">${objHtml}</div>
+      <div class="home-grid home-grid-obj">${objHtml}</div>
       <div class="home-quick-row">
-        <button class="home-pill ${objWrong ? 'home-pill-weak' : ''}" id="homeObjWrong">错题攻坚 (${objWrong})</button>
-        <button class="home-pill" id="homeObjQuick">乱序快过（不重复）</button>
-        <button class="home-pill" id="homeObjStar">标星收藏 (${objStarred})</button>
-        <button class="home-pill" id="homeGoOverview">掌握热力图</button>
+        <button class="home-pill ${objWrong ? 'home-pill-weak' : ''}" id="homeObjWrong">错题 (${objWrong})</button>
+        <button class="home-pill" id="homeObjQuick">乱序快过</button>
+        <button class="home-pill" id="homeObjStar">标星 (${objStarred})</button>
+        <button class="home-pill" id="homeGoOverview">热力图</button>
       </div>
     </section>
 
-    <section class="home-section" style="margin-top:18px;">
+    <section class="home-section" style="margin-top:16px;">
       <div class="home-sec-head">
-        <h2><span class="home-tag home-tag-subj">主观题</span> 考前速记（学练循环）</h2>
-        <span class="home-sec-sub">共 ${subjTotal} 项 · 选词填空 + 概念辨析</span>
+        <h2><span class="home-tag home-tag-subj">主观题</span> 考前速记</h2>
+        <span class="home-sec-sub">共 ${subjTotal} 项 · 学练循环</span>
       </div>
       <div class="home-grid">${subjHtml}</div>
       <div class="home-quick-row">
-        <button class="home-pill ${subjWeak ? 'home-pill-weak' : ''}" id="homeMemoWeak">待巩固重测 (${subjWeak})</button>
-        <button class="home-pill" id="homeMemoFuzzy">模糊加强 (${subjFuzzy})</button>
-        <button class="home-pill" id="homeMemoCycleAll">全部学练循环</button>
-        <button class="home-pill" id="homeMemoTestAll">全部随机直测</button>
+        <button class="home-pill ${subjWeak ? 'home-pill-weak' : ''}" id="homeMemoWeak">待巩固 (${subjWeak})</button>
+        <button class="home-pill" id="homeMemoFuzzy">模糊 (${subjFuzzy})</button>
+        <button class="home-pill" id="homeMemoCycleAll">全部学练</button>
+        <button class="home-pill" id="homeMemoTestAll">全部直测</button>
         <button class="home-pill" id="homeMemoStar">标星 (${subjStar})</button>
       </div>
     </section>
